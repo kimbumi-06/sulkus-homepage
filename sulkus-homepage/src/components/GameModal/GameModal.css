@@ -310,7 +310,7 @@
     grid-row: 1;
     width: 100%;
     max-height: none;
-    aspect-ratio: 4 / 5; /* 정사각형보다 살짝 세로로 긴 */
+    aspect-ratio: 1 / 1; /* 정사각형 */
     object-fit: cover;
   }
   .modal__stats {
@@ -319,7 +319,7 @@
     align-self: center;
     flex-direction: column;
     flex-wrap: nowrap;
-    gap: 8px;
+    gap: 12px;
   }
   /* 아이콘(또는 "난이도") 위, 값 아래 두 줄 */
   .modal__stats li {
@@ -328,7 +328,7 @@
     gap: 3px;
     min-width: 76px;
     padding: 7px 12px;
-    border-radius: 14px;
+    border-radius: 22px;
     font-size: 0.8rem;
     line-height: 1.1;
     text-align: center;
