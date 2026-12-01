@@ -54,6 +54,13 @@
 
 /* 휴대폰: 한 줄에 2장 */
 @media (max-width: 560px) {
+  .mainpage__logo {
+    width: 24px;
+    height: 24px;
+  }
+  .mainpage__brand-name {
+    font-size: 1.35rem;
+  }
   .mainpage__list {
     grid-template-columns: repeat(2, auto);
     gap: 12px 10px;
