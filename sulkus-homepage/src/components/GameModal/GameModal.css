@@ -306,11 +306,12 @@
     display: contents;
   }
   .modal__image {
+    margin-top: 10px;
     grid-column: 1;
     grid-row: 1;
     width: 100%;
     max-height: none;
-    aspect-ratio: 1 / 1; /* 정사각형 */
+    aspect-ratio: 1 / 1.3; /* 가로 1 : 세로 1.3 (세로로 조금 긴) */
     object-fit: cover;
   }
   .modal__stats {
@@ -325,18 +326,18 @@
   .modal__stats li {
     flex-direction: column;
     justify-content: center;
-    gap: 3px;
-    min-width: 76px;
+    gap: 5px;
+    min-width: 50px;
     padding: 7px 12px;
     border-radius: 22px;
-    font-size: 0.8rem;
-    line-height: 1.1;
+    font-size: 0.7rem;
+    line-height: 1.3;
     text-align: center;
     white-space: nowrap;
   }
   .modal__stats img {
-    width: 20px;
-    height: 20px;
+    width: 19px;
+    height: 19px;
   }
   .modal__info > section,
   .modal__bgg {
