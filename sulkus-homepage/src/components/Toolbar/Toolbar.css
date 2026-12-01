@@ -25,12 +25,14 @@
   }
   .toolbar__row .searchbar {
     order: 3;
-    flex: 1 1 auto;
+    flex: 1 1 0;
+    min-width: 0;
   }
   .toolbar__row .toolbar__filter-btn {
     order: 4;
   }
 }
+
 
 .toolbar__status {
   display: flex;
@@ -392,4 +394,52 @@
   background-color: var(--color-primary);
   color: var(--color-text);
   font-weight: bold;
+}
+
+/* 아래 기본 스타일보다 뒤에 있어야 덮어씀 */
+/* 휴대폰: [로고 ··· 정렬] / [검색창 + 필터] 두 줄로, 전체 크기 줄임 */
+@media (max-width: 560px) {
+  .toolbar {
+    padding: 12px 12px 0;
+  }
+  .toolbar__row {
+    gap: 8px 8px;
+  }
+  .toolbar__row .searchbar,
+  .toolbar__row .toolbar__filter-btn {
+    height: 36px;
+  }
+  /* 기준 폭을 크게 잡아서 첫 줄(로고·정렬)에 끼지 않고 필터와 함께 둘째 줄로 */
+  .toolbar__row .searchbar {
+    flex: 1 1 60%;
+  }
+  .toolbar__row .toolbar__filter-btn {
+    padding: 0 12px;
+    font-size: 0.85rem;
+  }
+  .toolbar__row .sortselect button {
+    height: 28px;
+    padding: 0 10px;
+    font-size: 0.8rem;
+  }
+  .toolbar__row .searchbar__input {
+    font-size: 16px; /* 16px 미만이면 아이폰이 입력할 때 화면을 확대함 */
+  }
+  .filter {
+    margin-top: 10px;
+    padding: 12px 14px;
+  }
+  .filter__group--inline h3 {
+    width: 60px;
+    font-size: 0.82rem;
+  }
+  .filter__chip {
+    height: 28px;
+    padding: 0 10px;
+    font-size: 0.78rem;
+  }
+  .filter__players input,
+  .mselect__input {
+    font-size: 16px;
+  }
 }

@@ -6,6 +6,7 @@ import { formatRange } from '../../utils/format';
 import { X, ExternalLink } from 'lucide-react';
 import mechanicInfo from '../../data/mechanicInfo';
 import { useTermDesc } from '../../data/termDescs';
+import Marquee from '../Marquee/Marquee';
 
 // 장르/메커니즘 칩: 마우스를 올리면 칩 목록 아래에 설명
 function TermChip({ type, name, className = '' }) {
@@ -67,8 +68,15 @@ function GameModal({ game, onClose }) {
             <span>{Number(rating).toFixed(1)}</span>
           </div>
           <div className="modal__title">
-            <h2>{name_ko || name_en}</h2>
-            {name_ko && <p>{name_en}</p>}
+            {/* 제목이 띠보다 길면 카드처럼 옆으로 흘러감 */}
+            <h2>
+              <Marquee align="left">{name_ko || name_en}</Marquee>
+            </h2>
+            {name_ko && (
+              <p>
+                <Marquee align="left">{name_en}</Marquee>
+              </p>
+            )}
           </div>
         </header>
 

@@ -92,6 +92,7 @@
 
 .modal__title h2 {
   margin: 0;
+  min-width: 0;
   font-size: 1.4rem;
 }
 .modal__title p {
@@ -246,6 +247,114 @@
   .modal__image {
     width: 100%;
   }
+}
+
+/* 휴대폰: 아래에서 올라오는 시트 형태 (엄지로 닫기 쉽고 화면 폭을 다 씀) */
+@media (max-width: 560px) {
+  .modal__overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .modal {
+    width: 100%;
+    max-height: 88dvh;
+    padding: 16px 22px calc(20px + env(safe-area-inset-bottom));
+    border-radius: 20px 20px 0 0;
+    animation: modal-sheet 0.25s ease-out;
+  }
+  .modal__close {
+    top: 12px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+  }
+  .modal__header {
+    padding-right: 40px;
+  }
+  /* 카드처럼 평점 원이 제목 띠보다 확실히 크게 (원 64px : 띠 약 48px) */
+  .modal__rating {
+    width: 64px;
+    height: 64px;
+  }
+  .modal__rating span {
+    font-size: 1.05rem;
+  }
+  .modal__title {
+    margin-left: -20px;
+    padding: 5px 14px 5px 28px;
+  }
+  .modal__title h2 {
+    font-size: 1.08rem;
+    line-height: 1.25;
+  }
+  .modal__title p {
+    margin-top: 1px;
+    font-size: 0.85rem;
+    line-height: 1.2;
+  }
+
+  /* [사진 | 플탐·인원·랭킹·난이도] 한 줄, 그 아래 장르·메커니즘 전체 폭
+     (.modal__info 를 contents 로 풀어서 안의 항목들을 바로 격자에 배치) */
+  .modal__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .modal__info {
+    display: contents;
+  }
+  .modal__image {
+    margin-top: 10px;
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+    max-height: none;
+    aspect-ratio: 1 / 1.3; /* 가로 1 : 세로 1.3 (세로로 조금 긴) */
+    object-fit: cover;
+  }
+  .modal__stats {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 12px;
+  }
+  /* 아이콘(또는 "난이도") 위, 값 아래 두 줄 */
+  .modal__stats li {
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    min-width: 50px;
+    padding: 7px 12px;
+    border-radius: 22px;
+    font-size: 0.7rem;
+    line-height: 1.3;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .modal__stats img {
+    width: 19px;
+    height: 19px;
+  }
+  .modal__info > section,
+  .modal__bgg {
+    grid-column: 1 / -1;
+  }
+  .modal__chips span {
+    font-size: 0.75rem;
+  }
+  .modal__desc {
+    margin-top: 12px;
+    padding: 12px 14px;
+    font-size: 0.85rem;
+  }
+}
+
+@keyframes modal-sheet {
+  from { transform: translateY(100%); }
 }
 
 @keyframes modal-fade {

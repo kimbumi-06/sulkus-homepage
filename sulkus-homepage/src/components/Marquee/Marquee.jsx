@@ -11,8 +11,9 @@ function Marquee({ children, className = '', speed = 30, gap = 24, align }) {
       const wrap = wrapRef.current;
       const text = textRef.current;
       if (!wrap || !text) return;
-      const textW = text.getBoundingClientRect().width; // 패딩 제외, 텍스트만
-      const overflow = textW > wrap.clientWidth + 1;
+      // 둘 다 화면에 보이는 크기로 비교 (카드에 zoom이 걸려 있어도 맞게)
+      const textW = text.getBoundingClientRect().width;
+      const overflow = textW > wrap.getBoundingClientRect().width + 1;
       const duration = (textW + gap) / speed;
       setState((prev) =>
         prev.overflow === overflow && prev.duration === duration
