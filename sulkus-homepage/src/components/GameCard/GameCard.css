@@ -198,4 +198,23 @@
 
 }
 
-
+/* 휴대폰: 카드 전체가 zoom으로 줄어드니(MainPage.css) 아주 작은 글자만 보정 */
+@media (max-width: 560px) {
+  .card__stat span {
+    font-size: 0.62rem;
+  }
+  .card__title-sub {
+    font-size: 0.7rem;
+  }
+  .card__genre {
+    font-size: 0.85rem;
+  }
+  .description-text {
+    font-size: 0.85rem;
+    line-height: 1.35;
+  }
+  /* 터치 화면에선 떠오르는 효과가 눌린 채로 남아서 끔 */
+  .card:hover {
+    transform: none;
+  }
+}

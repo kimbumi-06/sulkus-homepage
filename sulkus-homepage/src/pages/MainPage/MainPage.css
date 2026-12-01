@@ -39,3 +39,44 @@
   color: var(--color-card);
   font-size: 1.05rem;
 }
+
+/* ---------- 작은 화면 ----------
+   카드는 px 고정 디자인이라, 크기를 하나하나 줄이는 대신 zoom으로 비율 그대로 축소
+   (zoom은 transform과 달리 자리 크기도 같이 줄어서 간격 계산이 맞음) */
+
+/* 태블릿·작은 노트북: 간격만 좁게 */
+@media (max-width: 800px) {
+  .mainpage__list {
+    gap: 24px;
+    padding: 28px 16px;
+  }
+}
+
+/* 휴대폰: 한 줄에 2장 */
+@media (max-width: 560px) {
+  .mainpage__list {
+    grid-template-columns: repeat(2, auto);
+    gap: 12px 10px;
+    padding: 16px 8px 24px;
+  }
+  .mainpage__list .card {
+    zoom: 0.72; /* 240px → 약 173px */
+  }
+}
+
+/* 작은 휴대폰 (360px 안드로이드 등) */
+@media (max-width: 370px) {
+  .mainpage__list .card {
+    zoom: 0.66; /* → 약 158px */
+  }
+}
+
+/* 아주 좁은 화면: 한 줄에 1장 */
+@media (max-width: 320px) {
+  .mainpage__list {
+    grid-template-columns: auto;
+  }
+  .mainpage__list .card {
+    zoom: 0.9;
+  }
+}
