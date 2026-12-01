@@ -270,22 +270,26 @@
   .modal__header {
     padding-right: 38px;
   }
+  /* 카드처럼 평점 원이 제목 띠보다 확실히 크게 (원 64px : 띠 약 42px) */
   .modal__rating {
-    width: 54px;
-    height: 54px;
+    width: 64px;
+    height: 64px;
   }
   .modal__rating span {
-    font-size: 0.95rem;
+    font-size: 1.05rem;
   }
   .modal__title {
-    margin-left: -16px;
-    padding: 6px 14px 6px 24px;
+    margin-left: -20px;
+    padding: 4px 14px 4px 28px;
   }
   .modal__title h2 {
-    font-size: 1.1rem;
+    font-size: 0.98rem;
+    line-height: 1.25;
   }
   .modal__title p {
-    font-size: 0.9rem;
+    margin-top: 0;
+    font-size: 0.75rem;
+    line-height: 1.2;
   }
   .modal__body {
     gap: 12px;
