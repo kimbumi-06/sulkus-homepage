@@ -92,6 +92,7 @@
 
 .modal__title h2 {
   margin: 0;
+  min-width: 0;
   font-size: 1.4rem;
 }
 .modal__title p {
@@ -257,18 +258,18 @@
   .modal {
     width: 100%;
     max-height: 88dvh;
-    padding: 14px 14px calc(18px + env(safe-area-inset-bottom));
+    padding: 16px 22px calc(20px + env(safe-area-inset-bottom));
     border-radius: 20px 20px 0 0;
     animation: modal-sheet 0.25s ease-out;
   }
   .modal__close {
-    top: 10px;
-    right: 10px;
+    top: 12px;
+    right: 14px;
     width: 32px;
     height: 32px;
   }
   .modal__header {
-    padding-right: 38px;
+    padding-right: 40px;
   }
   /* 카드처럼 평점 원이 제목 띠보다 확실히 크게 (원 64px : 띠 약 48px) */
   .modal__rating {
@@ -320,10 +321,22 @@
     flex-wrap: nowrap;
     gap: 8px;
   }
+  /* 아이콘(또는 "난이도") 위, 값 아래 두 줄 */
   .modal__stats li {
-    padding: 6px 12px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    min-width: 76px;
+    padding: 7px 12px;
+    border-radius: 14px;
     font-size: 0.8rem;
+    line-height: 1.1;
+    text-align: center;
     white-space: nowrap;
+  }
+  .modal__stats img {
+    width: 20px;
+    height: 20px;
   }
   .modal__info > section,
   .modal__bgg {
