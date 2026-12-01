@@ -270,7 +270,7 @@
   .modal__header {
     padding-right: 38px;
   }
-  /* 카드처럼 평점 원이 제목 띠보다 확실히 크게 (원 64px : 띠 약 42px) */
+  /* 카드처럼 평점 원이 제목 띠보다 확실히 크게 (원 64px : 띠 약 48px) */
   .modal__rating {
     width: 64px;
     height: 64px;
@@ -280,33 +280,54 @@
   }
   .modal__title {
     margin-left: -20px;
-    padding: 4px 14px 4px 28px;
+    padding: 5px 14px 5px 28px;
   }
   .modal__title h2 {
-    font-size: 0.98rem;
+    font-size: 1.08rem;
     line-height: 1.25;
   }
   .modal__title p {
-    margin-top: 0;
-    font-size: 0.75rem;
+    margin-top: 1px;
+    font-size: 0.85rem;
     line-height: 1.2;
   }
+
+  /* [사진 | 플탐·인원·랭킹·난이도] 한 줄, 그 아래 장르·메커니즘 전체 폭
+     (.modal__info 를 contents 로 풀어서 안의 항목들을 바로 격자에 배치) */
   .modal__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
     gap: 12px;
     margin-top: 12px;
   }
-  .modal__image {
-    max-height: 220px;
-  }
   .modal__info {
-    gap: 10px;
+    display: contents;
+  }
+  .modal__image {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+    max-height: none;
+    aspect-ratio: 4 / 5; /* 정사각형보다 살짝 세로로 긴 */
+    object-fit: cover;
   }
   .modal__stats {
-    gap: 6px;
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 8px;
   }
   .modal__stats li {
-    padding: 4px 10px;
-    font-size: 0.78rem;
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+  .modal__info > section,
+  .modal__bgg {
+    grid-column: 1 / -1;
   }
   .modal__chips span {
     font-size: 0.75rem;
