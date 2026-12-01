@@ -62,7 +62,7 @@ function AdminPage() {
   return (
     <div className="admin">
       <header className="admin__header">
-        <h1>운영진</h1>
+        <h1>집행부</h1>
         {sheet && (
           <a className="admin__btn admin__btn--ghost admin__btn--small" href={sheet.sheetUrl} target="_blank" rel="noreferrer">
             <ExternalLink size={14} strokeWidth={1.75} /> 스프레드시트 열기
