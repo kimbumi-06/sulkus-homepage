@@ -248,6 +248,76 @@
   }
 }
 
+/* 휴대폰: 아래에서 올라오는 시트 형태 (엄지로 닫기 쉽고 화면 폭을 다 씀) */
+@media (max-width: 560px) {
+  .modal__overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .modal {
+    width: 100%;
+    max-height: 88dvh;
+    padding: 14px 14px calc(18px + env(safe-area-inset-bottom));
+    border-radius: 20px 20px 0 0;
+    animation: modal-sheet 0.25s ease-out;
+  }
+  .modal__close {
+    top: 10px;
+    right: 10px;
+    width: 32px;
+    height: 32px;
+  }
+  .modal__header {
+    padding-right: 38px;
+  }
+  .modal__rating {
+    width: 54px;
+    height: 54px;
+  }
+  .modal__rating span {
+    font-size: 0.95rem;
+  }
+  .modal__title {
+    margin-left: -16px;
+    padding: 6px 14px 6px 24px;
+  }
+  .modal__title h2 {
+    font-size: 1.1rem;
+  }
+  .modal__title p {
+    font-size: 0.9rem;
+  }
+  .modal__body {
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .modal__image {
+    max-height: 220px;
+  }
+  .modal__info {
+    gap: 10px;
+  }
+  .modal__stats {
+    gap: 6px;
+  }
+  .modal__stats li {
+    padding: 4px 10px;
+    font-size: 0.78rem;
+  }
+  .modal__chips span {
+    font-size: 0.75rem;
+  }
+  .modal__desc {
+    margin-top: 12px;
+    padding: 12px 14px;
+    font-size: 0.85rem;
+  }
+}
+
+@keyframes modal-sheet {
+  from { transform: translateY(100%); }
+}
+
 @keyframes modal-fade {
   from { opacity: 0; }
 }
