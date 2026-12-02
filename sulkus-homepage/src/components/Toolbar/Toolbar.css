@@ -453,4 +453,8 @@
   .mselect__input {
     font-size: 16px;
   }
+  /* 메커니즘 선택창 최대 폭: 휴대폰 230px (컴퓨터는 위 .mselect 의 500px) */
+  .mselect {
+    max-width: 230px;
+  }
 }
