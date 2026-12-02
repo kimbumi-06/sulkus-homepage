@@ -4,6 +4,7 @@ import { formatRange, firstParagraph } from '../../utils/format';
 import Marquee from '../Marquee/Marquee';
 import Mechanism from '../Mechanism/Mechanism';
 import FadeScroll from '../FadeScroll/FadeScroll';
+import { useLang, termPairs } from '../../data/lang';
 
 const MAX_MECHANICS = 3;
 
@@ -11,11 +12,14 @@ function GameCard({ game, onOpen }) {
   const {
     name_ko, name_en, rating, rank,
     min_players, max_players, min_time, max_time,
-    mechanics_ko = [], categories_ko = [], description, description_ko, image,
+    description, description_ko, image,
   } = game;
+  const { lang } = useLang();
+  const en = lang === 'en';
 
-  const mechanicList = mechanics_ko.slice(0, MAX_MECHANICS);
-  const genre = categories_ko.join(', ');
+  const mechanicList = termPairs(game, 'mechanics').slice(0, MAX_MECHANICS);
+  const genre = termPairs(game, 'categories').map((c) => (en ? c.en : c.ko)).join(', ');
+  const desc = en ? description || description_ko : description_ko || description;
 
   return (
     <article
@@ -74,13 +78,13 @@ function GameCard({ game, onOpen }) {
       <footer className="card__footer">
         <div className="card__tags">
           {mechanicList.map((m) => (
-            <Mechanism className="card__mechanic" key={m} name={m} />
+            <Mechanism className="card__mechanic" key={m.ko} name={m.ko} label={en ? m.en : undefined} />
           ))}
           <Marquee align='left' className="card__genre">{genre}</Marquee>
         </div>
         <div className="card__desc">
           <FadeScroll className="card__desctext_box">
-            <p className="description-text">{firstParagraph(description_ko || description)}</p>
+            <p className="description-text">{firstParagraph(desc)}</p>
           </FadeScroll>
         </div>
       </footer>

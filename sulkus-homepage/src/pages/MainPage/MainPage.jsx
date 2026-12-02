@@ -8,6 +8,8 @@ import Toolbar from '../../components/Toolbar/Toolbar';
 import { useGameQuery } from '../../hooks/useGameQuery';
 import { useGameData } from '../../hooks/useGameData';
 import { TermDescContext } from '../../data/termDescs';
+import { LangContext, loadLang, saveLang } from '../../data/lang';
+import LangToggle from '../../components/LangToggle/LangToggle';
 import { collectMechanics } from '../../utils/gameQuery';
 import * as images from '../../assets/images/index';
 
@@ -21,6 +23,11 @@ function MainPage() {
     useGameQuery(games, PAGE_SIZE);
   const [selected, setSelected] = useState(null);
   const closeModal = useCallback(() => setSelected(null), []);
+  const [lang, setLangState] = useState(loadLang);
+  const langValue = useMemo(
+    () => ({ lang, setLang: (l) => { setLangState(l); saveLang(l); } }),
+    [lang]
+  );
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -31,35 +38,38 @@ function MainPage() {
   }
 
   return (
-    <TermDescContext.Provider value={termDescs}>
-      <div className="mainpage">
-        <Toolbar
-          brand={
-            <Link className="mainpage__brand" to="/?page=1">
-              <img className="mainpage__logo" src={images.logo} alt="" />
-              <span className="mainpage__brand-name">Sulkus</span>
-            </Link>
-          }
-          params={params}
-          setParams={setParams}
-          mechanics={mechanics}
-        />
+    <LangContext.Provider value={langValue}>
+      <TermDescContext.Provider value={termDescs}>
+        <div className="mainpage">
+          <Toolbar
+            brand={
+              <Link className="mainpage__brand" to="/?page=1">
+                <img className="mainpage__logo" src={images.logo} alt="" />
+                <span className="mainpage__brand-name">Sulkus</span>
+              </Link>
+            }
+            params={params}
+            setParams={setParams}
+            mechanics={mechanics}
+          />
 
-        {totalCount === 0 && (
-          <p className="mainpage__empty">조건에 맞는 게임이 없어요.</p>
-        )}
+          {totalCount === 0 && (
+            <p className="mainpage__empty">조건에 맞는 게임이 없어요.</p>
+          )}
 
-        <main className="mainpage__list">
-          {pageGames.map((game) => (
-            <GameCard key={game.id} game={game} onOpen={setSelected} />
-          ))}
-        </main>
+          <main className="mainpage__list">
+            {pageGames.map((game) => (
+              <GameCard key={game.id} game={game} onOpen={setSelected} />
+            ))}
+          </main>
 
-        <PageNav current={current} totalPages={totalPages} hrefFor={pageHref} />
+          <PageNav current={current} totalPages={totalPages} hrefFor={pageHref} />
 
-        <GameModal game={selected} onClose={closeModal} />
-      </div>
-    </TermDescContext.Provider>
+          <GameModal game={selected} onClose={closeModal} />
+          <LangToggle />
+        </div>
+      </TermDescContext.Provider>
+    </LangContext.Provider>
   );
 }
 

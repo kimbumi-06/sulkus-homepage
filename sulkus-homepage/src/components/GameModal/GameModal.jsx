@@ -7,21 +7,26 @@ import { X, ExternalLink } from 'lucide-react';
 import mechanicInfo from '../../data/mechanicInfo';
 import { useTermDesc } from '../../data/termDescs';
 import Marquee from '../Marquee/Marquee';
+import { useLang, termPairs } from '../../data/lang';
 
 // 장르/메커니즘 칩: 마우스를 올리면 칩 목록 아래에 설명
-function TermChip({ type, name, className = '' }) {
-  const desc = useTermDesc(type, name);
+// name: 한글 이름(설명·아이콘 키), label: 영어 화면일 때 보여줄 이름 (그땐 한글 설명 숨김)
+function TermChip({ type, name, label, className = '' }) {
+  const koDesc = useTermDesc(type, name);
+  const desc = label ? '' : koDesc;
   const Icon = type === 'mechanics' ? mechanicInfo[name]?.icon : null;
   return (
     <span className={`modal__mech ${className}`}>
       {Icon && <Icon className="modal__mech-icon" size={14} strokeWidth={1.75} />}
-      {name}
+      {label || name}
       {desc && <span className="modal__mech-desc">{desc}</span>}
     </span>
   );
 }
 
 function GameModal({ game, onClose }) {
+  const { lang } = useLang();
+  const en = lang === 'en';
   // Esc로 닫기 + 모달 떠 있는 동안 뒤 페이지 스크롤 막기
   useEffect(() => {
     if (!game) return undefined;
@@ -40,11 +45,13 @@ function GameModal({ game, onClose }) {
   const {
     id, name_ko, name_en, rating, rank, weight,
     min_players, max_players, min_time, max_time,
-    mechanics_ko = [], categories_ko = [], description, description_ko, image,
+    description, description_ko, image,
   } = game;
+  const mechanics = termPairs(game, 'mechanics');
+  const categories = termPairs(game, 'categories');
 
-  // 한글 설명이 있으면 한글, 없으면 영문 원문
-  const paragraphs = (description_ko || description || '')
+  // KOR: 한글 설명이 있으면 한글, 없으면 영문 원문 / ENG: 영문 원문
+  const paragraphs = ((en ? description || description_ko : description_ko || description) || '')
     .split('\n')
     .map((p) => p.trim())
     .filter(Boolean);
@@ -105,23 +112,23 @@ function GameModal({ game, onClose }) {
               )}
             </ul>
 
-            {categories_ko.length > 0 && (
+            {categories.length > 0 && (
               <section>
                 <h3>장르</h3>
                 <div className="modal__chips modal__chips--genre">
-                  {categories_ko.map((c) => (
-                    <TermChip key={c} type="categories" name={c} className="modal__genre" />
+                  {categories.map((c) => (
+                    <TermChip key={c.ko} type="categories" name={c.ko} label={en ? c.en : undefined} className="modal__genre" />
                   ))}
                 </div>
               </section>
             )}
 
-            {mechanics_ko.length > 0 && (
+            {mechanics.length > 0 && (
               <section>
                 <h3>메커니즘</h3>
                 <div className="modal__chips modal__chips--mechanic">
-                  {mechanics_ko.map((m) => (
-                    <TermChip key={m} type="mechanics" name={m} />
+                  {mechanics.map((m) => (
+                    <TermChip key={m.ko} type="mechanics" name={m.ko} label={en ? m.en : undefined} />
                   ))}
                 </div>
               </section>
