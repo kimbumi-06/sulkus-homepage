@@ -4,7 +4,7 @@ import { formatRange, firstParagraph } from '../../utils/format';
 import Marquee from '../Marquee/Marquee';
 import Mechanism from '../Mechanism/Mechanism';
 import FadeScroll from '../FadeScroll/FadeScroll';
-import { useLang, termPairs } from '../../data/lang';
+import { useLang, termPairs, pickDescription } from '../../data/lang';
 
 const MAX_MECHANICS = 3;
 
@@ -12,14 +12,14 @@ function GameCard({ game, onOpen }) {
   const {
     name_ko, name_en, rating, rank,
     min_players, max_players, min_time, max_time,
-    description, description_ko, image,
+    image,
   } = game;
-  const { lang } = useLang();
+  const { lang, koPending } = useLang();
   const en = lang === 'en';
 
   const mechanicList = termPairs(game, 'mechanics').slice(0, MAX_MECHANICS);
   const genre = termPairs(game, 'categories').map((c) => (en ? c.en : c.ko)).join(', ');
-  const desc = en ? description || description_ko : description_ko || description;
+  const desc = pickDescription(game, lang, koPending);
 
   return (
     <article

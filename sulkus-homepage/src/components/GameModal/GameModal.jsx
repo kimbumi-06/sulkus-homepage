@@ -7,7 +7,7 @@ import { X, ExternalLink } from 'lucide-react';
 import mechanicInfo from '../../data/mechanicInfo';
 import { useTermDesc } from '../../data/termDescs';
 import Marquee from '../Marquee/Marquee';
-import { useLang, termPairs } from '../../data/lang';
+import { useLang, termPairs, pickDescription } from '../../data/lang';
 
 // 장르/메커니즘 칩: 마우스를 올리면 칩 목록 아래에 설명
 // name: 한글 이름(설명·아이콘 키), label: 영어 화면일 때 보여줄 이름 (그땐 한글 설명 숨김)
@@ -25,7 +25,7 @@ function TermChip({ type, name, label, className = '' }) {
 }
 
 function GameModal({ game, onClose }) {
-  const { lang } = useLang();
+  const { lang, koPending } = useLang();
   const en = lang === 'en';
   // Esc로 닫기 + 모달 떠 있는 동안 뒤 페이지 스크롤 막기
   useEffect(() => {
@@ -45,13 +45,12 @@ function GameModal({ game, onClose }) {
   const {
     id, name_ko, name_en, rating, rank, weight,
     min_players, max_players, min_time, max_time,
-    description, description_ko, image,
+    image,
   } = game;
   const mechanics = termPairs(game, 'mechanics');
   const categories = termPairs(game, 'categories');
 
-  // KOR: 한글 설명이 있으면 한글, 없으면 영문 원문 / ENG: 영문 원문
-  const paragraphs = ((en ? description || description_ko : description_ko || description) || '')
+  const paragraphs = pickDescription(game, lang, koPending)
     .split('\n')
     .map((p) => p.trim())
     .filter(Boolean);

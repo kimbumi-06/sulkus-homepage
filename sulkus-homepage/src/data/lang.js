@@ -2,7 +2,7 @@
 import { createContext, useContext } from 'react';
 import dictionary from './dictionary';
 
-export const LangContext = createContext({ lang: 'ko', setLang: () => {} });
+export const LangContext = createContext({ lang: 'ko', setLang: () => {}, koPending: false });
 
 export const useLang = () => useContext(LangContext);
 
@@ -22,6 +22,18 @@ export function saveLang(lang) {
   } catch {
     /* 저장 못 해도 화면 전환은 됨 */
   }
+}
+
+/**
+ * 화면에 보여줄 설명글.
+ * ENG: 영어 원문 / KOR: 한글 번역, 없으면 영어 원문
+ * 단, 한글 설명이 담긴 최신 데이터를 아직 받는 중(koPending)이면 영어를 잠깐 띄웠다 바뀌지 않게 빈칸
+ */
+export function pickDescription(game, lang, koPending) {
+  const { description = '', description_ko: ko = '' } = game;
+  if (lang === 'en') return description || ko;
+  if (ko) return ko;
+  return koPending ? '' : description;
 }
 
 const koToEn = Object.fromEntries(Object.entries(dictionary).map(([en, ko]) => [ko, en]));

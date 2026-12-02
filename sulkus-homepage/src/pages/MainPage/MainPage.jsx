@@ -17,7 +17,7 @@ const PAGE_SIZE = 12;
 
 function MainPage() {
   // 저장소 데이터로 바로 그리고, 운영진 페이지에서 반영한 최신 데이터가 오면 교체
-  const { games, termDescs } = useGameData();
+  const { games, termDescs, koPending } = useGameData();
   const mechanics = useMemo(() => collectMechanics(games), [games]);
   const { params, setParams, pageGames, totalCount, totalPages, current, isValidPage, pageHref } =
     useGameQuery(games, PAGE_SIZE);
@@ -25,8 +25,8 @@ function MainPage() {
   const closeModal = useCallback(() => setSelected(null), []);
   const [lang, setLangState] = useState(loadLang);
   const langValue = useMemo(
-    () => ({ lang, setLang: (l) => { setLangState(l); saveLang(l); } }),
-    [lang]
+    () => ({ lang, koPending, setLang: (l) => { setLangState(l); saveLang(l); } }),
+    [lang, koPending]
   );
 
   useEffect(() => {

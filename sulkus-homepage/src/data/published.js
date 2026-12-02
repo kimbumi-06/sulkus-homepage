@@ -23,6 +23,28 @@ export function normalizePublished(data) {
 
 export const bundledData = normalizePublished(bundledGames);
 
+// 마지막으로 받은 반영 데이터를 브라우저에 저장 → 다음 접속 때 기다리지 않고 바로 한글로 그림
+const CACHE_KEY = 'sulkus-published';
+
+export function loadCachedPublished() {
+  try {
+    const raw = localStorage.getItem(CACHE_KEY);
+    if (!raw) return null;
+    const data = normalizePublished(JSON.parse(raw));
+    return data.games.length ? data : null;
+  } catch {
+    return null;
+  }
+}
+
+export function saveCachedPublished(data) {
+  try {
+    localStorage.setItem(CACHE_KEY, JSON.stringify(data));
+  } catch {
+    /* 저장 공간이 부족하거나 막혀 있으면 그냥 매번 새로 받음 */
+  }
+}
+
 export async function fetchPublished({ signal } = {}) {
   if (!PUBLISHED_URL) return null;
   const res = await fetch(PUBLISHED_URL, { signal, cache: 'no-cache' });
