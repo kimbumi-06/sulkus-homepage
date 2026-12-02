@@ -24,8 +24,8 @@
   --color-primary-line: color-mix(in srgb, var(--color-primary) 45%, transparent);   /* 테두리·선택 강조 */
 
   /* ===== 카드색(card) 연한 버전 ===== */
-  --color-card-panel: color-mix(in srgb, var(--color-card) 10%, transparent); /* 필터 패널 바탕 */
-  --color-card-track: color-mix(in srgb, var(--color-card) 15%, transparent); /* 정렬·언어 토글 바탕 */
+  --color-card-panel: color-mix(in srgb, var(--color-primary) 8%, transparent); /* 필터 패널 바탕 */
+  --color-card-track: color-mix(in srgb, var(--color-primary) 8%, transparent); /* 정렬·언어 토글 바탕 */
   --color-placeholder: color-mix(in srgb, var(--color-card) 50%, transparent); /* 입력창 안내 글자 */
 
   /* ===== 글자색(text) 버전 ===== */
