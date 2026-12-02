@@ -33,7 +33,7 @@
   gap: 2px;
   padding: 6px 10px;
   border-radius: 10px;
-  background-color: rgba(49, 54, 23, 0.92);
+  background-color: var(--color-tooltip-bg);
   color: var(--color-card);
   font-size: 0.72rem;
   line-height: 1.35;

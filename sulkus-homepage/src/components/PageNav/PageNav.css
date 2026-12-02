@@ -23,12 +23,12 @@
 
 /* 커서 올렸을 때: 아주 흐린 원 */
 .page-nav a:hover {
-  background-color: rgba(255, 213, 79, 0.12);
+  background-color: var(--color-primary-hover);
 }
 
 /* 선택된 페이지: 흐린 원 */
 .page-nav a.active {
-  background-color: rgba(255, 213, 79, 0.28);
+  background-color: var(--color-primary-strong);
   font-weight: bold;
 }
 

@@ -176,7 +176,7 @@
   overflow: auto;
 
   scrollbar-width: none;
-  scrollbar-color: #FFB366 transparent;
+  scrollbar-color: var(--color-accent) transparent;
 }
 
 /* 스크롤·밑부분 흐림은 FadeScroll 컴포넌트가 처리 */
@@ -188,7 +188,7 @@
 .description-text {
   margin: 0;
   font-size: 0.75rem;
-  color: #313617;
+  color: var(--color-text);
   line-height: 1.4;
   word-break: keep-all;        /* 한글 단어 단위 줄바꿈 */
   overflow-wrap: anywhere;

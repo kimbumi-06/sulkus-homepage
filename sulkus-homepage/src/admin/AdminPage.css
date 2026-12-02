@@ -63,7 +63,7 @@
   font-weight: normal;
 }
 .admin__btn--ghost:hover {
-  background-color: rgba(255, 213, 79, 0.12);
+  background-color: var(--color-primary-hover);
   opacity: 1;
 }
 
@@ -78,7 +78,7 @@
 .admin__textarea {
   width: 100%;
   padding: 8px 12px;
-  border: 1px solid rgba(255, 213, 79, 0.45);
+  border: 1px solid var(--color-primary-line);
   border-radius: 12px;
   outline: none;
   background-color: transparent;
@@ -88,12 +88,12 @@
 }
 .admin__input:focus,
 .admin__textarea:focus {
-  background-color: rgba(255, 213, 79, 0.18);
+  background-color: var(--color-primary-active);
   border-color: var(--color-primary);
 }
 .admin__input::placeholder,
 .admin__textarea::placeholder {
-  color: rgba(255, 247, 225, 0.45);
+  color: var(--color-placeholder);
 }
 .admin__textarea {
   min-height: 160px;
@@ -120,7 +120,7 @@
   cursor: pointer;
 }
 .admin__tabs button:hover {
-  background-color: rgba(255, 213, 79, 0.12);
+  background-color: var(--color-primary-hover);
 }
 .admin__tabs button.active {
   background-color: var(--color-primary);
@@ -180,7 +180,7 @@
   overflow-y: auto;
   list-style: none;
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 213, 79, 0.4) transparent;
+  scrollbar-color: var(--color-primary-line) transparent;
 }
 
 .games__list li button {
@@ -196,10 +196,10 @@
   cursor: pointer;
 }
 .games__list li button:hover {
-  background-color: rgba(255, 213, 79, 0.1);
+  background-color: var(--color-primary-hover);
 }
 .games__list li button.active {
-  background-color: rgba(255, 213, 79, 0.22);
+  background-color: var(--color-primary-active);
 }
 .games__list strong {
   font-size: 0.9rem;
@@ -235,7 +235,7 @@
   flex-direction: column;
   gap: 14px;
   padding: 20px;
-  border: 1px solid rgba(255, 213, 79, 0.25);
+  border: 1px solid var(--color-primary-line-soft);
   border-radius: 18px;
 }
 .games__editor h2 {
@@ -310,7 +310,7 @@
   gap: 4px;
   padding: 3px;
   border-radius: 999px;
-  background-color: rgba(255, 247, 225, 0.1);
+  background-color: var(--color-card-panel);
 }
 .dict__types button {
   height: 30px;
@@ -340,14 +340,14 @@
 }
 .dict__table th {
   padding: 6px 8px;
-  border-bottom: 1px solid rgba(255, 213, 79, 0.35);
+  border-bottom: 1px solid var(--color-primary-line-soft);
   color: var(--color-primary);
   font-weight: normal;
   text-align: left;
 }
 .dict__table td {
   padding: 6px 8px;
-  border-bottom: 1px solid rgba(255, 213, 79, 0.12);
+  border-bottom: 1px solid var(--color-primary-hover);
   vertical-align: middle;
 }
 .dict__table td:nth-child(2) {
@@ -374,7 +374,7 @@
   display: inline-block;
   padding: 2px 8px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 213, 79, 0.45);
+  border: 1px solid var(--color-primary-line);
   font-size: 0.72rem;
   white-space: nowrap;
 }
@@ -410,7 +410,7 @@
     grid-template-columns: 1fr 1fr;
     gap: 6px;
     padding: 10px 0;
-    border-bottom: 1px solid rgba(255, 213, 79, 0.2);
+    border-bottom: 1px solid var(--color-primary-active);
   }
   .dict__table td {
     width: auto !important;
@@ -426,7 +426,7 @@
 .sync {
   margin-bottom: 20px;
   padding: 14px 18px;
-  border: 1px solid rgba(255, 213, 79, 0.3);
+  border: 1px solid var(--color-primary-strong);
   border-radius: 18px;
 }
 
@@ -464,7 +464,7 @@
   height: 6px;
   margin-top: 12px;
   border-radius: 999px;
-  background-color: rgba(255, 247, 225, 0.15);
+  background-color: var(--color-card-track);
   overflow: hidden;
 }
 .sync__bar span {
@@ -485,7 +485,7 @@
 .games__value {
   margin: 0;
   padding: 10px 12px;
-  border: 1px solid rgba(255, 213, 79, 0.25);
+  border: 1px solid var(--color-primary-line-soft);
   border-radius: 12px;
   font-size: 0.9rem;
   line-height: 1.6;

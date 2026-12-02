@@ -1,17 +1,36 @@
 :root {
+  /* ===== 기본 색 (여기만 바꾸면 아래 연한 색들도 같이 바뀜) ===== */
   /*
   --color-bg:  #004620d9;
   --color-bg:  #462100d9;
   --color-bg:  #ffd64f88;
-  --color-bg:  #ffb264; 
+  --color-bg:  #ffb264;
   */
-  --color-bg:  #820200;
-  
-  --color-bg-header:  #ffffffd9;
-  --color-card: #FFF7E1;
-  --color-primary: #FFD54F;
-  --color-accent: #FFB366;
-  --color-text: #313617;
+  --color-bg: #57151F;        /* 페이지 배경 */
+  --color-bg-header: #ffffffd9;
+  --color-card: #FFF7E1;      /* 카드·모달 바탕, 어두운 배경 위 글자 */
+  --color-primary: #FFD54F;   /* 노란색: 제목 띠, 버튼, 테두리 */
+  --color-accent: #FFB366;    /* 주황색: 메커니즘 칩, 스크롤바, 버튼 hover */
+  --color-text: #313617;      /* 밝은 바탕 위 글자 */
+  --color-image-bg: #fff;     /* 모달 사진 뒤 바탕 */
+  --color-overlay: rgba(30, 0, 0, 0.6); /* 모달 뒤 어둡게 */
+
+  /* ===== 노란색(primary) 연한 버전: 어두운 배경 위 hover·테두리 ===== */
+  --color-primary-faint: color-mix(in srgb, var(--color-primary) 8%, transparent);   /* 입력창 hover */
+  --color-primary-hover: color-mix(in srgb, var(--color-primary) 12%, transparent);  /* 버튼 hover */
+  --color-primary-active: color-mix(in srgb, var(--color-primary) 20%, transparent); /* 눌림·포커스 */
+  --color-primary-strong: color-mix(in srgb, var(--color-primary) 28%, transparent); /* 더 진한 hover */
+  --color-primary-line-soft: color-mix(in srgb, var(--color-primary) 25%, transparent); /* 옅은 테두리 */
+  --color-primary-line: color-mix(in srgb, var(--color-primary) 45%, transparent);   /* 테두리·선택 강조 */
+
+  /* ===== 카드색(card) 연한 버전 ===== */
+  --color-card-panel: color-mix(in srgb, var(--color-card) 10%, transparent); /* 필터 패널 바탕 */
+  --color-card-track: color-mix(in srgb, var(--color-card) 15%, transparent); /* 정렬·언어 토글 바탕 */
+  --color-placeholder: color-mix(in srgb, var(--color-card) 50%, transparent); /* 입력창 안내 글자 */
+
+  /* ===== 글자색(text) 버전 ===== */
+  --color-tooltip-bg: color-mix(in srgb, var(--color-text) 92%, transparent); /* 말풍선 바탕 */
+  --color-text-hover: color-mix(in srgb, var(--color-text) 15%, transparent); /* 노란 칩 안 X버튼 hover */
 
   --font-main: "Cafe24PROSlimAir", "Cafe24PROSlimFit", -apple-system,
     BlinkMacSystemFont, "Segoe UI", "Roboto", sans-serif;
