@@ -163,6 +163,7 @@
 }
 .filter__group--inline .mselect {
   flex: 1;
+  min-width: 0; /* 내용(선택한 태그)이 길어도 필터 창 밖으로 안 밀려나게 */
 }
 
 .filter__players {
@@ -220,8 +221,12 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  height: 26px;
-  padding: 0 4px 0 10px;
+  /* 이름이 길면 창을 넓히지 않고 태그 안에서 줄바꿈 */
+  max-width: 100%;
+  min-height: 26px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  padding: 2px 4px 2px 10px;
   border-radius: 999px;
   background-color: var(--color-primary);
   color: var(--color-text);
@@ -453,8 +458,11 @@
   .mselect__input {
     font-size: 16px;
   }
-  /* 메커니즘 선택창 최대 폭: 휴대폰 230px (컴퓨터는 위 .mselect 의 500px) */
+  /* 메커니즘 선택창: 휴대폰에선 필터 창 오른쪽 안쪽 여백까지만 꽉 채움 (컴퓨터는 위 .mselect 의 500px) */
   .mselect {
-    max-width: 230px;
+    max-width: none;
+  }
+  .mselect__input {
+    min-width: 60px;
   }
 }
