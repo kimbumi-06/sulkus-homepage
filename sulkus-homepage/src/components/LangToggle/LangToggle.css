@@ -1,14 +1,9 @@
-/* 오른쪽 아래 고정. 데스크톱에선 모달 위에서도 누를 수 있게 모달(100)보다 위 */
+/* 페이지 번호 줄 오른쪽 끝에 놓이는 작은 언어 전환 (화면에 고정 X) */
 .langtoggle {
-  position: fixed;
-  right: 16px;
-  bottom: 16px;
-  z-index: 110;
   display: inline-flex;
   gap: 2px;
   padding: 3px;
   border-radius: 999px;
-  background-color: var(--color-bg);
   border: 1px solid var(--color-primary-line);
 }
 
@@ -32,13 +27,4 @@
   background-color: var(--color-primary);
   color: var(--color-text);
   font-weight: bold;
-}
-
-/* 휴대폰: 모달이 아래에서 올라와 겹치므로 모달 뒤로, 홈 표시줄 피해서 */
-@media (max-width: 560px) {
-  .langtoggle {
-    right: 12px;
-    bottom: calc(12px + env(safe-area-inset-bottom));
-    z-index: 50;
-  }
 }

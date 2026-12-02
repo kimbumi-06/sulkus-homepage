@@ -4,7 +4,7 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 6px;
-  padding: 0 12px 40px;
+  padding: 0 12px;
   color: var(--color-primary);
 }
 
@@ -36,7 +36,7 @@
 @media (max-width: 560px) {
   .page-nav {
     gap: 2px;
-    padding: 0 8px 28px;
+    padding: 0 8px;
     font-size: 0.9rem;
   }
   .page-nav a {

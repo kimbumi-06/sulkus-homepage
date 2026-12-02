@@ -16,7 +16,7 @@ function Toolbar({ brand, params, setParams, mechanics }) {
     setParams({ players: null, time: null, mech: null });
 
   return (
-    <header className="toolbar">
+    <header className={`toolbar ${open ? 'toolbar--open' : ''}`}>
       <div className="toolbar__row">
         {brand}
         <SearchBar
