@@ -1,4 +1,5 @@
 .marquee {
+  /* span이라 <p>, <h2> 안에 넣어도 됨 (div는 안 됨) */
   overflow: hidden;
   white-space: nowrap;
   display: flex;

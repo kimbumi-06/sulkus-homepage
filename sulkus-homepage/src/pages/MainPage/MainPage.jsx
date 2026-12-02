@@ -63,7 +63,7 @@ function MainPage() {
             ))}
           </main>
 
-          {/* 페이지 번호는 가운데, 언어 전환은 오른쪽 (휴대폰에선 아래 줄 오른쪽) */}
+          {/* 페이지 번호는 가운데, 언어 전환(지구본)은 같은 줄 오른쪽 */}
           <footer className="mainpage__footer">
             <PageNav current={current} totalPages={totalPages} hrefFor={pageHref} />
             <LangToggle />

@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import './PageNav.css';
 
@@ -14,13 +15,27 @@ function getPageList(current, total, delta = 2) {
   return list;
 }
 
+// 휴대폰에선 현재 페이지 양옆 1개씩만 (지구본 버튼과 한 줄에 들어가게)
+const PHONE = '(max-width: 560px)';
+function usePhone() {
+  const [phone, setPhone] = useState(() => window.matchMedia(PHONE).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(PHONE);
+    const onChange = () => setPhone(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+  return phone;
+}
+
 function PageNav({ current, totalPages, hrefFor }) {
+  const phone = usePhone();
   if (totalPages <= 1) return null;
 
   return (
     <nav className="page-nav">
       {current > 1 && <Link to={hrefFor(current - 1)}>이전</Link>}
-      {getPageList(current, totalPages).map((p, idx) =>
+      {getPageList(current, totalPages, phone ? 1 : 2).map((p, idx) =>
         p === '...' ? (
           <span key={`dots-${idx}`}>…</span>
         ) : (

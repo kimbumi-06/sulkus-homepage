@@ -31,22 +31,22 @@ function Marquee({ children, className = '', speed = 30, gap = 24, align }) {
   }, [children, speed, gap]);
 
   return (
-    <div
+    <span
       ref={wrapRef}
       className={`marquee marquee--${align} ${className} ${state.overflow ? 'is-overflow' : ''}`}
       style={{ '--gap': `${gap}px`, '--duration': `${state.duration}s` }}
     >
-      <div className="marquee-track">
-        <div className="marquee-item">
+      <span className="marquee-track">
+        <span className="marquee-item">
           <span ref={textRef}>{children}</span>
-        </div>
+        </span>
         {state.overflow && (
-          <div className="marquee-item" aria-hidden="true">
+          <span className="marquee-item" aria-hidden="true">
             <span>{children}</span>
-          </div>
+          </span>
         )}
-      </div>
-    </div>
+      </span>
+    </span>
   );
 }
 
