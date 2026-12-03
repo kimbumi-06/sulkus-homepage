@@ -52,14 +52,27 @@ function resolveDescription_(row) {
   return edit ? { text: edit, source: 'admin' } : { text: '', source: 'none' };
 }
 
+/** 소유 시트 행 → Map(id → 소유 글자) */
+function ownersFromRows_(rows) {
+  const map = new Map();
+  (rows || []).forEach((r) => {
+    const id = String(r[O.id - 1] || '').trim();
+    const owner = String(r[O.owner - 1] || '').trim();
+    if (id && owner) map.set(id, owner);
+  });
+  return map;
+}
+
 /**
  * @param raw       BGG 원본 게임 배열 (parseThing_ 형태)
  * @param gameRows  게임 시트 행
  * @param termRows  사전 시트 행
  * @param builtin   BUILTIN (Dictionary.gs)
+ * @param ownerRows 소유 시트 행 (탭이 없으면 빈 배열)
  */
-function buildPublished_(raw, gameRows, termRows, builtin, now) {
+function buildPublished_(raw, gameRows, termRows, builtin, now, ownerRows) {
   const rowsById = gamesFromRows_(gameRows);
+  const owners = ownersFromRows_(ownerRows);
   const terms = termsFromRows_(termRows);
   const outTerms = { mechanics: {}, categories: {} };
 
@@ -79,6 +92,7 @@ function buildPublished_(raw, gameRows, termRows, builtin, now) {
       description_ko: desc.text,
       mechanics_ko: koOf('mechanics'),
       categories_ko: koOf('categories'),
+      owner: owners.get(String(g.id)) || '',
       _src: { name: name.source, desc: desc.source },
     });
   });
@@ -87,6 +101,18 @@ function buildPublished_(raw, gameRows, termRows, builtin, now) {
 }
 
 // ---------- 동기화 때 시트 합치기 ----------
+
+/**
+ * 소유 시트에 아직 없는 게임 행 (아래에 덧붙일 것). 기존 행은 순서·내용 그대로 두고 지우지도 않음.
+ * 게임 이름은 보기용: 한글 제목(수정 → BGG 한글) → 영문
+ */
+function newOwnerRows_(raw, gameRows, ownerRows) {
+  const have = new Set((ownerRows || []).map((r) => String(r[O.id - 1] || '').trim()).filter(Boolean));
+  const rowsById = gamesFromRows_(gameRows);
+  return raw
+    .filter((g) => !have.has(String(g.id)))
+    .map((g) => [g.id, resolveName_(g, rowsById.get(g.id)).text || g.name_en, '']);
+}
 
 /**
  * BGG 원본으로 게임 시트 행 다시 만들기.
