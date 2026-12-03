@@ -139,7 +139,6 @@ function stepMerge_(job) {
   const raw = readBggGames_();
   writeRows_(SHEET.games, GAME_HEADERS.length, mergeGameRows_(raw, readRows_(SHEET.games, GAME_HEADERS.length)));
   writeRows_(SHEET.terms, TERM_HEADERS.length, mergeTermRows_(raw, readRows_(SHEET.terms, TERM_HEADERS.length), BUILTIN));
-  appendNewOwners_(raw);
   return Object.assign(job, { step: 'publish', cursor: 0, done: 0, total: 0, message: '사이트에 반영하는 중' });
 }
 
@@ -149,14 +148,6 @@ function stepPublish_(job) {
     state: 'done', step: 'done', done: count, total: count,
     message: `완료: 게임 ${count}개`, finishedAt: Date.now(),
   });
-}
-
-/** 소유 탭이 있으면 새로 들어온 게임만 맨 아래에 추가 (소유 칸은 빈칸) */
-function appendNewOwners_(raw) {
-  const sh = sheet_(SHEET.owners);
-  if (!sh) return;
-  const rows = newOwnerRows_(raw, readRows_(SHEET.games, GAME_HEADERS.length), readRows_(SHEET.owners, O.owner));
-  if (rows.length) sh.getRange(Math.max(sh.getLastRow(), 1) + 1, 1, rows.length, 3).setValues(rows);
 }
 
 // 단계 표는 실행할 때 만든다 (Apps Script는 파일 로드 순서가 보장되지 않아서 다른 파일 함수를 최상단에서 참조하지 않음)

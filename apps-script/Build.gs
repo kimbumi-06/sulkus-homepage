@@ -52,15 +52,23 @@ function resolveDescription_(row) {
   return edit ? { text: edit, source: 'admin' } : { text: '', source: 'none' };
 }
 
-/** 소유 시트 행 → Map(id → 소유 글자) */
+// 이름 비교용: 앞뒤 공백·대소문자·연속 공백 무시
+const normName_ = (s) => String(s || '').trim().replace(/\s+/g, ' ').toLowerCase();
+
+/** 소유 시트 행 → Map(BGG ID 또는 이름(normName_) → 소유 글자) */
 function ownersFromRows_(rows) {
   const map = new Map();
   (rows || []).forEach((r) => {
-    const id = String(r[O.id - 1] || '').trim();
+    const game = String(r[O.game - 1] || '').trim();
     const owner = String(r[O.owner - 1] || '').trim();
-    if (id && owner) map.set(id, owner);
+    if (game && owner) map.set(/^\d+$/.test(game) ? game : normName_(game), owner);
   });
   return map;
+}
+
+/** 이 게임의 소유: BGG ID → 사이트 한글 제목 → 영문 제목 순으로 찾음 */
+function ownerOf_(owners, g, nameKo) {
+  return owners.get(String(g.id)) || owners.get(normName_(nameKo)) || owners.get(normName_(g.name_en)) || '';
 }
 
 /**
@@ -92,7 +100,7 @@ function buildPublished_(raw, gameRows, termRows, builtin, now, ownerRows) {
       description_ko: desc.text,
       mechanics_ko: koOf('mechanics'),
       categories_ko: koOf('categories'),
-      owner: owners.get(String(g.id)) || '',
+      owner: ownerOf_(owners, g, name.text),
       _src: { name: name.source, desc: desc.source },
     });
   });
@@ -102,17 +110,6 @@ function buildPublished_(raw, gameRows, termRows, builtin, now, ownerRows) {
 
 // ---------- 동기화 때 시트 합치기 ----------
 
-/**
- * 소유 시트에 아직 없는 게임 행 (아래에 덧붙일 것). 기존 행은 순서·내용 그대로 두고 지우지도 않음.
- * 게임 이름은 보기용: 한글 제목(수정 → BGG 한글) → 영문
- */
-function newOwnerRows_(raw, gameRows, ownerRows) {
-  const have = new Set((ownerRows || []).map((r) => String(r[O.id - 1] || '').trim()).filter(Boolean));
-  const rowsById = gamesFromRows_(gameRows);
-  return raw
-    .filter((g) => !have.has(String(g.id)))
-    .map((g) => [g.id, resolveName_(g, rowsById.get(g.id)).text || g.name_en, '']);
-}
 
 /**
  * BGG 원본으로 게임 시트 행 다시 만들기.
