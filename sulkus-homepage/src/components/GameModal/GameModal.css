@@ -88,6 +88,23 @@
   padding: 6px 25px 6px 35px;
   border-radius: 0 999px 999px 0;
   background-color: var(--color-primary);
+  /* [제목 두 줄 ········ 소유] */
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.modal__title-text {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 동아리/개인 소유: 제목 띠 오른쪽 끝, 메커니즘 칩과 같은 주황색 글씨 */
+.modal__owner {
+  flex-shrink: 0;
+  color: var(--color-accent);
+  font-size: 1rem;
+  font-weight: bold;
+  white-space: nowrap;
 }
 
 .modal__title h2 {
@@ -286,6 +303,12 @@
   .modal__title h2 {
     font-size: 1.08rem;
     line-height: 1.25;
+  }
+  .modal__title {
+    gap: 8px;
+  }
+  .modal__owner {
+    font-size: 0.8rem;
   }
   .modal__title p {
     margin-top: 1px;

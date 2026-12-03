@@ -13,11 +13,11 @@ function onOpen() {
 
 /**
  * 시트 수정 트리거 (setup 이 만드는 설치형 트리거. 이름이 onEdit 이면 두 번 실행되니 바꾸지 말 것)
- * 게임·사전 시트가 바뀔 때만 바로 사이트에 반영. 시간 트리거로 주기적으로 돌지 않음.
+ * 게임·사전·소유 시트가 바뀔 때만 바로 사이트에 반영. 시간 트리거로 주기적으로 돌지 않음.
  */
 function onSheetEdit(e) {
   const name = e && e.range && e.range.getSheet().getName();
-  if (name !== SHEET.games && name !== SHEET.terms) return;
+  if (name !== SHEET.games && name !== SHEET.terms && name !== SHEET.owners) return;
   const props = PropertiesService.getScriptProperties();
   props.setProperty('DIRTY', '1');
   if (isRunning_(loadJob_())) return; // 동기화가 끝날 때 같이 반영됨

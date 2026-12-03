@@ -43,7 +43,7 @@ function GameModal({ game, onClose }) {
   if (!game) return null;
 
   const {
-    id, name_ko, name_en, rating, rank, weight,
+    id, name_ko, name_en, rating, rank, weight, owner,
     min_players, max_players, min_time, max_time,
     image,
   } = game;
@@ -75,14 +75,18 @@ function GameModal({ game, onClose }) {
           </div>
           <div className="modal__title">
             {/* 제목이 띠보다 길면 카드처럼 옆으로 흘러감 */}
-            <h2>
-              <Marquee align="left">{name_ko || name_en}</Marquee>
-            </h2>
-            {name_ko && (
-              <p>
-                <Marquee align="left">{name_en}</Marquee>
-              </p>
-            )}
+            <div className="modal__title-text">
+              <h2>
+                <Marquee align="left">{name_ko || name_en}</Marquee>
+              </h2>
+              {name_ko && (
+                <p>
+                  <Marquee align="left">{name_en}</Marquee>
+                </p>
+              )}
+            </div>
+            {/* 스프레드시트 '소유' 탭에 적은 글자 (동아리 / 개인 등) */}
+            {owner && <span className="modal__owner">{owner}</span>}
           </div>
         </header>
 

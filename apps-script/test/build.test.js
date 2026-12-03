@@ -120,3 +120,29 @@ test('BGG XML 파싱 (XmlService)', () => {
   assert.equal(parsed.image, 'i.jpg');
   assert.equal(cleanDescription_(''), '');
 });
+
+test('소유 탭: 적은 글자 그대로, 없거나 빈칸이면 빈 문자열', () => {
+  const ownerRows = [
+    ['1', '카탄', '  동아리 '],
+    ['2', '브라스', ''],
+    ['', '빈 줄', '개인'],
+  ];
+  const out = gs.buildPublished_(raw, [], [], builtin, new Date(0), ownerRows);
+  assert.equal(out.games[0].owner, '동아리');
+  assert.equal(out.games[1].owner, '');
+  // 소유 탭이 없을 때 (예전 호출 방식)
+  const noTab = gs.buildPublished_(raw, [], [], builtin, new Date(0));
+  assert.equal(noTab.games[0].owner, '');
+});
+
+test('소유 탭: 동기화 때 새 게임만 덧붙임 (이름은 한글 우선)', () => {
+  const gameRows = [gameRow({ id: '2', nameKoEdit: '브라스' })];
+  assert.deepEqual(
+    gs.newOwnerRows_(raw, gameRows, [['1', '카탄', '동아리']]).map((r) => [...r]),
+    [['2', '브라스', '']]
+  );
+  assert.deepEqual(
+    gs.newOwnerRows_(raw, [], []).map((r) => [...r]),
+    [['1', '카탄', ''], ['2', 'Brass', '']]
+  );
+});

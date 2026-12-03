@@ -7,6 +7,7 @@ const SHEET = {
   bgg: '_bgg', // BGG 원본 (숨김)
   bggTmp: '_bgg_tmp', // 동기화 중 임시 (숨김)
   published: '_published', // 사이트용 JSON 조각 (숨김)
+  owners: '소유', // 동아리/개인 소유 (운영진이 직접 만드는 탭, 없으면 표시 안 함)
 };
 
 // 게임 시트 열 (1부터)
@@ -26,6 +27,10 @@ const TERM_HEADERS = [
 ];
 const TERM_TYPE_LABEL = { mechanics: '메커니즘', categories: '장르' };
 const TERM_TYPE_BY_LABEL = { 메커니즘: 'mechanics', 장르: 'categories' };
+
+// 소유 시트 열: A 'BGG ID' | B '게임 이름'(보기용) | C '소유' (적은 글자 그대로 모달 제목 띠 오른쪽에 표시)
+// D열부터는 자유롭게 메모 등으로 써도 됨 (스크립트가 건드리지 않음)
+const O = { id: 1, name: 2, owner: 3 };
 
 const CELL_CHUNK = 45000; // 셀 하나 최대 5만 자
 
