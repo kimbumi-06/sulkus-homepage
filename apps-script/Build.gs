@@ -2,7 +2,7 @@
 // 한글 우선순위 (자동 번역 없음)
 //   제목: 운영진 수정 → BGG 한글 이름 → 영문
 //   설명: 운영진 수정 → 영문
-//   소유: 게임 시트 '소유' 열 그대로 (비어 있으면 표시 안 함)
+//   소유: 게임 시트 '소유' 열 그대로. 동기화 때 BGG 컬렉션 코멘트로 채움 (코멘트가 없으면 시트에 쓴 값 유지)
 //   장르/메커니즘: 운영진 사전 → 기본 사전(Dictionary.gs) → 영문 (이름·설명 각각)
 
 const TERM_TYPES = ['mechanics', 'categories'];
@@ -75,12 +75,13 @@ function buildPublished_(raw, gameRows, termRows, builtin, now) {
     });
     const out = Object.assign({}, g);
     delete out.name_ko_bgg;
+    delete out.bgg_comment;
     return Object.assign(out, {
       name_ko: name.text,
       description_ko: desc.text,
       mechanics_ko: koOf('mechanics'),
       categories_ko: koOf('categories'),
-      owner: row ? String(row[G.owner - 1] || '').trim() : '',
+      owner: (row ? String(row[G.owner - 1] || '').trim() : '') || g.bgg_comment || '',
       _src: { name: name.source, desc: desc.source },
     });
   });
@@ -100,7 +101,7 @@ function mergeGameRows_(raw, oldRows) {
   return raw.map((g) => {
     const r = old.get(g.id) || [];
     const keep = (col) => (r[col - 1] != null ? r[col - 1] : '');
-    return [g.id, g.name_en, keep(G.owner), keep(G.nameKoEdit), keep(G.descKoEdit), g.name_ko_bgg || '', g.description];
+    return [g.id, g.name_en, g.bgg_comment || keep(G.owner), keep(G.nameKoEdit), keep(G.descKoEdit), g.name_ko_bgg || '', g.description];
   });
 }
 

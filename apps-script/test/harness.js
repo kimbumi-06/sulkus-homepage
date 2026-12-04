@@ -14,6 +14,10 @@ const wrap = (el) => el && {
   getChild: (name) => wrap([...el.childNodes].find((n) => n.nodeType === 1 && n.nodeName === name)),
   getAttribute: (name) => (el.hasAttribute(name) ? { getValue: () => el.getAttribute(name) } : null),
   getText: () => el.textContent,
+  getChildText: (name) => {
+    const c = [...el.childNodes].find((n) => n.nodeType === 1 && n.nodeName === name);
+    return c ? c.textContent : null;
+  },
 };
 const XmlService = {
   parse: (text) => ({ getRootElement: () => wrap(new DOMParser().parseFromString(text, 'text/xml').documentElement) }),

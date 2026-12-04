@@ -5,7 +5,7 @@ import { loadGs } from './harness.js';
 import { createFakes } from './fakes.js';
 
 const COLLECTION = `<items totalitems="3">
-  <item objecttype="thing" objectid="1" subtype="boardgame" />
+  <item objecttype="thing" objectid="1" subtype="boardgame"><comment>동아리 / 날짜 미상</comment></item>
   <item objecttype="thing" objectid="2" subtype="boardgame" />
   <item objecttype="thing" objectid="3" subtype="boardgame" />
 </items>`;
@@ -75,6 +75,10 @@ test('처음 설정 → 동기화 한 번에 끝까지', () => {
   assert.equal(games.get(1, 3), '소유');
   assert.equal(games.get(1, 4), '한글 제목 (수정)');
   assert.equal(games.get(2, 6), '카탄'); // BGG 한글 이름 열
+  assert.equal(games.get(2, 3), '동아리 / 날짜 미상'); // 소유 = BGG 컬렉션 코멘트
+  assert.equal(games.get(3, 3), ''); // 코멘트 없는 게임은 빈칸
+  assert.equal(out.games[0].owner, '동아리 / 날짜 미상');
+  assert.ok(!('bgg_comment' in out.games[0]));
   assert.equal(games.get(1, 8), ''); // 남는 열 없음
   assert.equal(f.sheets.get('_bgg').hidden, true);
   assert.ok(!f.triggers.some((t) => t.fn === 'continueSync')); // 끝났으면 이어하기 트리거 없음

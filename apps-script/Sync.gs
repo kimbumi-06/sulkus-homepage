@@ -95,10 +95,11 @@ function runSyncSlice_(budgetMs) {
 // 각 단계는 deadline 전까지만 일하고, 다음에 이어갈 수 있게 job을 돌려준다.
 
 function stepCollection_(job) {
-  const ids = bggCollectionIds_();
+  const items = bggCollection_();
+  const ids = items.map((it) => it.id);
   if (!ids.length) throw new Error('BGG 컬렉션이 비어 있어요. 사용자 이름/공개 설정을 확인하세요.');
-  const tmp = ensureSheet_(SHEET.bggTmp, ['BGG ID', '데이터(JSON)'], true);
-  writeRows_(SHEET.bggTmp, 2, ids.map((id) => [id, '']));
+  const tmp = ensureSheet_(SHEET.bggTmp, ['BGG ID', '데이터(JSON)', 'BGG 코멘트'], true);
+  writeRows_(SHEET.bggTmp, 3, items.map((it) => [it.id, '', it.comment]));
   tmp.hideSheet();
   return Object.assign(job, { step: 'things', cursor: 0, done: 0, total: ids.length, message: `BGG 게임 정보 0/${ids.length}` });
 }
@@ -127,11 +128,14 @@ function stepThings_(job, deadline) {
   if (cursor < ids.length) return job;
 
   // 다 받았으면 원본 시트 교체
-  const rows = readRows_(SHEET.bggTmp, 2).filter((r) => r[1]);
+  // 컬렉션 코멘트를 게임 데이터에 붙여서 원본 시트로
+  const rows = readRows_(SHEET.bggTmp, 3)
+    .filter((r) => r[1])
+    .map((r) => [r[0], JSON.stringify(Object.assign(JSON.parse(r[1]), { bgg_comment: r[2] || '' }))]);
   if (!rows.length) throw new Error('BGG에서 게임 정보를 하나도 받지 못했어요.');
   ensureSheet_(SHEET.bgg, ['BGG ID', '데이터(JSON)'], true);
   writeRows_(SHEET.bgg, 2, rows);
-  writeRows_(SHEET.bggTmp, 2, []);
+  writeRows_(SHEET.bggTmp, 3, []);
   return Object.assign(job, { step: 'merge', cursor: 0, message: '시트 정리 중' });
 }
 
