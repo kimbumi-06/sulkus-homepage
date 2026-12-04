@@ -2,7 +2,8 @@
 // 한글 우선순위 (자동 번역 없음)
 //   제목: 운영진 수정 → BGG 한글 이름 → 영문
 //   설명: 운영진 수정 → 영문
-//   소유: 게임 시트 '소유' 열 그대로. 동기화 때 BGG 컬렉션 코멘트로 채움 (코멘트가 없으면 시트에 쓴 값 유지)
+//   소유: 동기화 때 BGG 컬렉션 코멘트 전체를 게임 시트 '소유' 열에 넣고(코멘트가 없으면 시트 값 유지),
+//         사이트에는 '/' 앞부분만 표시
 //   장르/메커니즘: 운영진 사전 → 기본 사전(Dictionary.gs) → 영문 (이름·설명 각각)
 
 const TERM_TYPES = ['mechanics', 'categories'];
@@ -53,6 +54,11 @@ function resolveDescription_(row) {
   return edit ? { text: edit, source: 'admin' } : { text: '', source: 'none' };
 }
 
+/** 사이트에 보일 소유: '/' 앞부분만 (예: "동아리 / 2026-03-20" → "동아리"). 시트에는 전체가 그대로 남음 */
+function ownerLabel_(text) {
+  return String(text || '').split('/')[0].trim();
+}
+
 /**
  * @param raw       BGG 원본 게임 배열 (parseThing_ 형태)
  * @param gameRows  게임 시트 행
@@ -81,7 +87,7 @@ function buildPublished_(raw, gameRows, termRows, builtin, now) {
       description_ko: desc.text,
       mechanics_ko: koOf('mechanics'),
       categories_ko: koOf('categories'),
-      owner: (row ? String(row[G.owner - 1] || '').trim() : '') || g.bgg_comment || '',
+      owner: ownerLabel_((row ? String(row[G.owner - 1] || '').trim() : '') || g.bgg_comment || ''),
       _src: { name: name.source, desc: desc.source },
     });
   });

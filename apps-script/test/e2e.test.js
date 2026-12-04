@@ -77,7 +77,7 @@ test('처음 설정 → 동기화 한 번에 끝까지', () => {
   assert.equal(games.get(2, 6), '카탄'); // BGG 한글 이름 열
   assert.equal(games.get(2, 3), '동아리 / 날짜 미상'); // 소유 = BGG 컬렉션 코멘트
   assert.equal(games.get(3, 3), ''); // 코멘트 없는 게임은 빈칸
-  assert.equal(out.games[0].owner, '동아리 / 날짜 미상');
+  assert.equal(out.games[0].owner, '동아리'); // 사이트엔 '/' 앞까지만
   assert.ok(!('bgg_comment' in out.games[0]));
   assert.equal(games.get(1, 8), ''); // 남는 열 없음
   assert.equal(f.sheets.get('_bgg').hidden, true);
