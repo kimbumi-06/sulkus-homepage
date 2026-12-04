@@ -22,7 +22,7 @@ function GamesView({ games, sheet }) {
   const selected = games.find((g) => g.id === selectedId);
   const sheetLink = (id) =>
     sheet && sheet.rows?.[id]
-      ? `${sheet.sheetUrl}#gid=${sheet.gids.games}&range=C${sheet.rows[id]}`
+      ? `${sheet.sheetUrl}#gid=${sheet.gids.games}&range=D${sheet.rows[id]}`
       : sheet?.sheetUrl;
 
   return (

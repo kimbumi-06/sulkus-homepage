@@ -13,11 +13,11 @@ function onOpen() {
 
 /**
  * 시트 수정 트리거 (setup 이 만드는 설치형 트리거. 이름이 onEdit 이면 두 번 실행되니 바꾸지 말 것)
- * 게임·사전·소유 시트가 바뀔 때만 바로 사이트에 반영. 시간 트리거로 주기적으로 돌지 않음.
+ * 게임·사전 시트가 바뀔 때만 바로 사이트에 반영. 시간 트리거로 주기적으로 돌지 않음.
  */
 function onSheetEdit(e) {
   const name = e && e.range && e.range.getSheet().getName();
-  if (name !== SHEET.games && name !== SHEET.terms && name !== SHEET.owners) return;
+  if (name !== SHEET.games && name !== SHEET.terms) return;
   const props = PropertiesService.getScriptProperties();
   props.setProperty('DIRTY', '1');
   if (isRunning_(loadJob_())) return; // 동기화가 끝날 때 같이 반영됨
@@ -70,7 +70,7 @@ function setup() {
 
   // 운영진이 고치는 열: 노란색
   const yellow = '#FFF2B3';
-  games.getRange(1, G.nameKoEdit, games.getMaxRows(), 2).setBackground(yellow);
+  games.getRange(1, G.owner, games.getMaxRows(), 3).setBackground(yellow); // 소유·한글 제목·한글 설명
   terms.getRange(1, T.koEdit, terms.getMaxRows(), 2).setBackground(yellow);
   games.getRange(1, 1, 1, GAME_HEADERS.length).setBackground('#FFD54F');
   terms.getRange(1, 1, 1, TERM_HEADERS.length).setBackground('#FFD54F');

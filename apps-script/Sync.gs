@@ -173,9 +173,7 @@ function publish_() {
     raw,
     readRows_(SHEET.games, GAME_HEADERS.length),
     readRows_(SHEET.terms, TERM_HEADERS.length),
-    BUILTIN,
-    null,
-    readRows_(SHEET.owners, O.owner)
+    BUILTIN
   );
   writePublished_(JSON.stringify(out));
   props.setProperty('PUBLISHED_AT', out.updatedAt);

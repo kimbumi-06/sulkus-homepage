@@ -7,15 +7,15 @@ const SHEET = {
   bgg: '_bgg', // BGG 원본 (숨김)
   bggTmp: '_bgg_tmp', // 동기화 중 임시 (숨김)
   published: '_published', // 사이트용 JSON 조각 (숨김)
-  owners: '소유', // 동아리/개인 소유 (운영진이 직접 만드는 탭, 없으면 표시 안 함)
 };
 
 // 게임 시트 열 (1부터)
+// 소유: 적은 글자 그대로 모달 제목 띠 오른쪽에 표시 (예: 동아리소유, 개인게임(000))
 const G = {
-  id: 1, nameEn: 2, nameKoEdit: 3, descKoEdit: 4, nameKoBgg: 5, descEn: 6,
+  id: 1, nameEn: 2, owner: 3, nameKoEdit: 4, descKoEdit: 5, nameKoBgg: 6, descEn: 7,
 };
 const GAME_HEADERS = [
-  'BGG ID', '영문 제목', '한글 제목 (수정)', '한글 설명 (수정)', 'BGG 한글 이름', '영문 설명',
+  'BGG ID', '영문 제목', '소유', '한글 제목 (수정)', '한글 설명 (수정)', 'BGG 한글 이름', '영문 설명',
 ];
 
 // 사전 시트 열
@@ -27,12 +27,6 @@ const TERM_HEADERS = [
 ];
 const TERM_TYPE_LABEL = { mechanics: '메커니즘', categories: '장르' };
 const TERM_TYPE_BY_LABEL = { 메커니즘: 'mechanics', 장르: 'categories' };
-
-// 소유 시트 열 (운영진이 직접 관리, 스크립트는 읽기만 함)
-//   A '게임': BGG ID 또는 게임 이름(영문 제목이나 사이트에 보이는 한글 제목)
-//   B '소유': 적은 글자 그대로 모달 제목 띠 오른쪽에 표시 (예: 동아리소유, 개인게임(000))
-// C열부터는 자유롭게 써도 됨
-const O = { game: 1, owner: 2 };
 
 const CELL_CHUNK = 45000; // 셀 하나 최대 5만 자
 

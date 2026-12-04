@@ -121,22 +121,18 @@ test('BGG XML 파싱 (XmlService)', () => {
   assert.equal(cleanDescription_(''), '');
 });
 
-test('소유 탭: BGG ID 또는 이름으로 찾고, 적은 글자 그대로', () => {
-  const ownerRows = [
-    ['1', '  동아리소유 '],          // BGG ID
-    ['  brass ', '개인게임(000)'],   // 영문 제목 (대소문자·공백 무시)
-    ['', '개인'],                    // 게임 칸 빈 줄은 무시
-  ];
-  const out = gs.buildPublished_(raw, [], [], builtin, new Date(0), ownerRows);
+test('소유: 게임 시트 소유 열 그대로, 동기화 때 유지', () => {
+  const gameRows = [gameRow({ id: '1', owner: '  동아리소유 ' }), gameRow({ id: '2', owner: '개인게임(000)', nameKoEdit: '브라스' })];
+  const out = gs.buildPublished_(raw, gameRows, [], builtin, new Date(0));
   assert.equal(out.games[0].owner, '동아리소유');
   assert.equal(out.games[1].owner, '개인게임(000)');
+  assert.equal(out.games[1].name_ko, '브라스'); // 소유 열이 끼어도 한글 제목 열은 제대로
 
-  // 사이트에 보이는 한글 제목으로도 찾음
-  const byKo = gs.buildPublished_(raw, [], [], builtin, new Date(0), [['카탄', '동아리소유']]);
-  assert.equal(byKo.games[0].owner, '동아리소유');
-  assert.equal(byKo.games[1].owner, '');
+  const noRow = gs.buildPublished_(raw, [], [], builtin, new Date(0));
+  assert.equal(noRow.games[0].owner, '');
 
-  // 소유 탭이 없을 때
-  const noTab = gs.buildPublished_(raw, [], [], builtin, new Date(0));
-  assert.equal(noTab.games[0].owner, '');
+  const merged = mergeGameRows_(raw, gameRows);
+  assert.equal(merged[1][G.owner - 1], '개인게임(000)');
+  assert.equal(merged[1][G.nameKoEdit - 1], '브라스');
+  assert.equal(merged[0].length, 7);
 });

@@ -2,6 +2,7 @@
 // 한글 우선순위 (자동 번역 없음)
 //   제목: 운영진 수정 → BGG 한글 이름 → 영문
 //   설명: 운영진 수정 → 영문
+//   소유: 게임 시트 '소유' 열 그대로 (비어 있으면 표시 안 함)
 //   장르/메커니즘: 운영진 사전 → 기본 사전(Dictionary.gs) → 영문 (이름·설명 각각)
 
 const TERM_TYPES = ['mechanics', 'categories'];
@@ -52,35 +53,14 @@ function resolveDescription_(row) {
   return edit ? { text: edit, source: 'admin' } : { text: '', source: 'none' };
 }
 
-// 이름 비교용: 앞뒤 공백·대소문자·연속 공백 무시
-const normName_ = (s) => String(s || '').trim().replace(/\s+/g, ' ').toLowerCase();
-
-/** 소유 시트 행 → Map(BGG ID 또는 이름(normName_) → 소유 글자) */
-function ownersFromRows_(rows) {
-  const map = new Map();
-  (rows || []).forEach((r) => {
-    const game = String(r[O.game - 1] || '').trim();
-    const owner = String(r[O.owner - 1] || '').trim();
-    if (game && owner) map.set(/^\d+$/.test(game) ? game : normName_(game), owner);
-  });
-  return map;
-}
-
-/** 이 게임의 소유: BGG ID → 사이트 한글 제목 → 영문 제목 순으로 찾음 */
-function ownerOf_(owners, g, nameKo) {
-  return owners.get(String(g.id)) || owners.get(normName_(nameKo)) || owners.get(normName_(g.name_en)) || '';
-}
-
 /**
  * @param raw       BGG 원본 게임 배열 (parseThing_ 형태)
  * @param gameRows  게임 시트 행
  * @param termRows  사전 시트 행
  * @param builtin   BUILTIN (Dictionary.gs)
- * @param ownerRows 소유 시트 행 (탭이 없으면 빈 배열)
  */
-function buildPublished_(raw, gameRows, termRows, builtin, now, ownerRows) {
+function buildPublished_(raw, gameRows, termRows, builtin, now) {
   const rowsById = gamesFromRows_(gameRows);
-  const owners = ownersFromRows_(ownerRows);
   const terms = termsFromRows_(termRows);
   const outTerms = { mechanics: {}, categories: {} };
 
@@ -100,7 +80,7 @@ function buildPublished_(raw, gameRows, termRows, builtin, now, ownerRows) {
       description_ko: desc.text,
       mechanics_ko: koOf('mechanics'),
       categories_ko: koOf('categories'),
-      owner: ownerOf_(owners, g, name.text),
+      owner: row ? String(row[G.owner - 1] || '').trim() : '',
       _src: { name: name.source, desc: desc.source },
     });
   });
@@ -120,7 +100,7 @@ function mergeGameRows_(raw, oldRows) {
   return raw.map((g) => {
     const r = old.get(g.id) || [];
     const keep = (col) => (r[col - 1] != null ? r[col - 1] : '');
-    return [g.id, g.name_en, keep(G.nameKoEdit), keep(G.descKoEdit), g.name_ko_bgg || '', g.description];
+    return [g.id, g.name_en, keep(G.owner), keep(G.nameKoEdit), keep(G.descKoEdit), g.name_ko_bgg || '', g.description];
   });
 }
 
