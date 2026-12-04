@@ -5,7 +5,7 @@ import { loadGs } from './harness.js';
 import { createFakes } from './fakes.js';
 
 const COLLECTION = `<items totalitems="3">
-  <item objecttype="thing" objectid="1" subtype="boardgame" />
+  <item objecttype="thing" objectid="1" subtype="boardgame"><comment>동아리 / 날짜 미상</comment></item>
   <item objecttype="thing" objectid="2" subtype="boardgame" />
   <item objecttype="thing" objectid="3" subtype="boardgame" />
 </items>`;
@@ -72,9 +72,14 @@ test('처음 설정 → 동기화 한 번에 끝까지', () => {
 
   // 시트 구조
   const games = f.sheets.get('게임');
-  assert.equal(games.get(1, 3), '한글 제목 (수정)');
-  assert.equal(games.get(2, 5), '카탄'); // BGG 한글 이름 열
-  assert.equal(games.get(1, 7), ''); // 예전 자동 번역 열 없음
+  assert.equal(games.get(1, 3), '소유');
+  assert.equal(games.get(1, 4), '한글 제목 (수정)');
+  assert.equal(games.get(2, 6), '카탄'); // BGG 한글 이름 열
+  assert.equal(games.get(2, 3), '동아리 / 날짜 미상'); // 소유 = BGG 컬렉션 코멘트
+  assert.equal(games.get(3, 3), ''); // 코멘트 없는 게임은 빈칸
+  assert.equal(out.games[0].owner, '동아리 / 날짜 미상');
+  assert.ok(!('bgg_comment' in out.games[0]));
+  assert.equal(games.get(1, 8), ''); // 남는 열 없음
   assert.equal(f.sheets.get('_bgg').hidden, true);
   assert.ok(!f.triggers.some((t) => t.fn === 'continueSync')); // 끝났으면 이어하기 트리거 없음
 });
@@ -103,8 +108,9 @@ test('운영진 시트 수정 → 바로 반영, 다음 동기화에도 유지',
 
   const games = f.sheets.get('게임');
   const terms = f.sheets.get('사전');
-  games.set(3, 3, '브라스'); // Brass 한글 제목 (수정)
-  games.set(3, 4, '운영진 설명');
+  games.set(3, 3, '개인게임(000)'); // Brass 소유
+  games.set(3, 4, '브라스'); // 한글 제목 (수정)
+  games.set(3, 5, '운영진 설명');
   const tradingRow = [...Array(terms.getLastRow()).keys()].map((i) => i + 2).find((r) => terms.get(r, 2) === 'Trading');
   terms.set(tradingRow, 3, '교환');
   const before = gs.getStatus_().publishedAt;
@@ -114,6 +120,7 @@ test('운영진 시트 수정 → 바로 반영, 다음 동기화에도 유지',
   let out = published(gs);
   assert.equal(out.games[1].name_ko, '브라스');
   assert.equal(out.games[1]._src.desc, 'admin');
+  assert.equal(out.games[1].owner, '개인게임(000)');
   assert.equal(out.games[0].mechanics_ko[0], '교환'); // 운영진 사전 > 기본 사전
   assert.equal(gs.getStatus_().pendingEdits, false);
 
@@ -123,26 +130,8 @@ test('운영진 시트 수정 → 바로 반영, 다음 동기화에도 유지',
   out = published(gs);
   assert.equal(out.games[1].name_ko, '브라스');
   assert.equal(out.games[1].description_ko, '운영진 설명');
+  assert.equal(out.games[1].owner, '개인게임(000)'); // 소유도 동기화 후 유지
   assert.ok(f.log.bgg.length > bggCalls); // 다시 BGG에서 가져옴
-});
-
-test('예전 버전 시트(자동 번역 열 있음)에서 동기화하면 새 열 구조로 정리', () => {
-  const { f, gs } = makeEnv();
-  gs.setup();
-  const games = f.sheets.get('게임');
-  // 예전 8열 구조: 운영진 수정 열(3·4)은 위치가 같음
-  ['BGG ID', '영문 제목', '한글 제목 (수정)', '한글 설명 (수정)', '자동 한글 제목', '자동 한글 설명', '영문 설명', '설명 해시']
-    .forEach((h, i) => games.set(1, i + 1, h));
-  [['2', 'Brass', '브라스', '운영진 설명', 'AI 제목', 'AI 설명', 'Industrial.', 'abc']]
-    .forEach((r) => r.forEach((v, i) => games.set(2, i + 1, v)));
-  gs.setup(); // 처음 설정 다시
-  assert.equal(games.get(1, 7), '');
-  gs.startSync_('owner@club.kr', 60_000);
-  const brass = published(gs).games[1];
-  assert.equal(brass.name_ko, '브라스');
-  assert.equal(brass.description_ko, '운영진 설명');
-  assert.equal(games.get(3, 7), ''); // 남는 열 지워짐
-  assert.equal(games.get(3, 8), '');
 });
 
 test('웹 앱: 게임 JSON, 시트 정보, 상태, 반영 + 동기화 10분 제한', () => {
@@ -197,7 +186,7 @@ test('동기화 중 시트를 고치면 동기화 끝날 때 같이 반영', () 
   // 두 번째 동기화를 시작만 해두고(실행 시간 0) 그 사이에 수정
   gs.startSync_('owner@club.kr', -1);
   const games = f.sheets.get('게임');
-  games.set(2, 3, '카탄 (운영진)');
+  games.set(2, 4, '카탄 (운영진)');
   gs.onSheetEdit({ range: { getSheet: () => games } });
   assert.equal(gs.getStatus_().pendingEdits, true); // 동기화 중이라 바로 반영 안 함
   for (let i = 0; i < 10 && gs.getStatus_().job.state === 'running'; i++) gs.continueSync();

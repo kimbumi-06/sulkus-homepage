@@ -28,11 +28,15 @@ function bggFetch_(path, params) {
   throw new Error(`BGG ${path} 요청 실패(재시도 초과)`);
 }
 
-function bggCollectionIds_() {
+/** 컬렉션 게임 목록: [{ id, comment }] (comment = BGG 컬렉션에 적어 둔 코멘트, 예: "동아리 / 날짜 미상") */
+function bggCollection_() {
   const username = PropertiesService.getScriptProperties().getProperty('BGG_USERNAME');
   if (!username) throw new Error('스크립트 속성 BGG_USERNAME 이 없습니다.');
   const root = bggFetch_('collection', { username, showprivate: 1, version: 2 });
-  return root.getChildren('item').map((it) => attr_(it, 'objectid'));
+  return root.getChildren('item').map((it) => ({
+    id: attr_(it, 'objectid'),
+    comment: (it.getChildText('comment') || '').trim(),
+  }));
 }
 
 function bggThings_(ids) {
