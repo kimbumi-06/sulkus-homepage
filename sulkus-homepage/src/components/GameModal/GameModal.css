@@ -98,10 +98,10 @@
   min-width: 0;
 }
 
-/* 동아리/개인 소유: 제목 띠 오른쪽 끝, 메커니즘 칩과 같은 주황색 글씨 */
+/* 동아리/개인 소유: 제목 띠 오른쪽 끝, 진한 주황 글씨 (variables.css 의 --color-owner) */
 .modal__owner {
   flex-shrink: 0;
-  color: var(--color-accent);
+  color: var(--color-owner);
   font-size: 1rem;
   font-weight: bold;
   white-space: nowrap;

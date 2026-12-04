@@ -11,6 +11,7 @@
   --color-card: #FFF7E1;      /* 카드·모달 바탕, 어두운 배경 위 글자 */
   --color-primary: #FFD54F;   /* 노란색: 제목 띠, 버튼, 테두리 */
   --color-accent: #FFB366;    /* 주황색: 메커니즘 칩, 스크롤바, 버튼 hover */
+  --color-owner: #D9620B;     /* 진한 주황: 모달 제목 띠의 소유 표시 (노란 띠 위에서 잘 보이게) */
   --color-text: #313617;      /* 밝은 바탕 위 글자 */
   --color-image-bg: #fff;     /* 모달 사진 뒤 바탕 */
   --color-overlay: rgba(30, 0, 0, 0.6); /* 모달 뒤 어둡게 */
