@@ -47,8 +47,9 @@ function GameModal({ game, onClose }) {
     min_players, max_players, min_time, max_time,
     image,
   } = game;
-  // 시트 소유 칸(BGG 코멘트)은 "동아리 / 2026-03-20" 형태라 '/' 앞부분만 표시
-  const ownerLabel = String(owner || '').split('/')[0].trim();
+  // 시트 소유 칸(BGG 코멘트)은 "동아리 / 2026-03-20" 형태라 '/' 앞부분만 + " 소유" (예: 동아리 소유, 000 소유)
+  const ownerName = String(owner || '').split('/')[0].trim();
+  const ownerLabel = ownerName ? `${ownerName} 소유` : '';
   const mechanics = termPairs(game, 'mechanics');
   const categories = termPairs(game, 'categories');
 

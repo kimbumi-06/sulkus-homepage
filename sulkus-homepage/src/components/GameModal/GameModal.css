@@ -101,7 +101,7 @@
 /* 동아리/개인 소유: 제목 띠 오른쪽 끝, 진한 주황 글씨 (variables.css 의 --color-owner) */
 .modal__owner {
   flex-shrink: 0;
-  margin-right: -12px; /* 띠 오른쪽 끝 쪽으로 더 붙임 (음수일수록 더 오른쪽, 0이면 띠 안쪽 여백 그대로) */
+  margin-right: 5px; /* 띠 안쪽 여백 25 + 5 = 30px = 둥근 끝(띠 높이 60의 절반)이 시작되는 지점에서 글자가 끝남 */
   color: var(--color-owner);
   font-size: 1rem;
   font-weight: bold;
@@ -309,7 +309,7 @@
     gap: 8px;
   }
   .modal__owner {
-    margin-right: -6px;
+    margin-right: 10px; /* 폰: 여백 14 + 10 = 24px = 띠 높이 49의 절반 */
     font-size: 0.8rem;
   }
   .modal__title p {
