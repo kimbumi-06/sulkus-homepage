@@ -47,6 +47,8 @@ function GameModal({ game, onClose }) {
     min_players, max_players, min_time, max_time,
     image,
   } = game;
+  // 시트 소유 칸(BGG 코멘트)은 "동아리 / 2026-03-20" 형태라 '/' 앞부분만 표시
+  const ownerLabel = String(owner || '').split('/')[0].trim();
   const mechanics = termPairs(game, 'mechanics');
   const categories = termPairs(game, 'categories');
 
@@ -85,8 +87,8 @@ function GameModal({ game, onClose }) {
                 </p>
               )}
             </div>
-            {/* 스프레드시트 '소유' 탭에 적은 글자 (동아리 / 개인 등) */}
-            {owner && <span className="modal__owner">{owner}</span>}
+            {/* 게임 시트 소유 칸(BGG 컬렉션 코멘트)의 '/' 앞부분 (동아리 / 이름 등) */}
+            {ownerLabel && <span className="modal__owner">{ownerLabel}</span>}
           </div>
         </header>
 
