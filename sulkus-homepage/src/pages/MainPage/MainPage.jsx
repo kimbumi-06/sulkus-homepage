@@ -21,8 +21,14 @@ function MainPage() {
   const mechanics = useMemo(() => collectMechanics(games), [games]);
   const { params, setParams, pageGames, totalCount, totalPages, current, isValidPage, pageHref } =
     useGameQuery(games, PAGE_SIZE);
-  const [selected, setSelected] = useState(null);
-  const closeModal = useCallback(() => setSelected(null), []);
+  // 게임 객체 대신 id를 기억 → 모달을 연 뒤 최신 데이터(소유·한글 설명 등)가 도착해도 모달이 바로 새 데이터로 바뀜
+  const [selectedId, setSelectedId] = useState(null);
+  const selected = useMemo(
+    () => (selectedId == null ? null : games.find((g) => g.id === selectedId) || null),
+    [games, selectedId]
+  );
+  const openModal = useCallback((game) => setSelectedId(game.id), []);
+  const closeModal = useCallback(() => setSelectedId(null), []);
   const [lang, setLangState] = useState(loadLang);
   const langValue = useMemo(
     () => ({ lang, koPending, setLang: (l) => { setLangState(l); saveLang(l); } }),
@@ -59,7 +65,7 @@ function MainPage() {
 
           <main className="mainpage__list">
             {pageGames.map((game) => (
-              <GameCard key={game.id} game={game} onOpen={setSelected} />
+              <GameCard key={game.id} game={game} onOpen={openModal} />
             ))}
           </main>
 
