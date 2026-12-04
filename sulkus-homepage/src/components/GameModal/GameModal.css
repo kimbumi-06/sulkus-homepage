@@ -101,7 +101,7 @@
 /* 동아리/개인 소유: 제목 띠 오른쪽 끝, 진한 주황 글씨 (variables.css 의 --color-owner) */
 .modal__owner {
   flex-shrink: 0;
-  margin-right: 14px; /* 띠 오른쪽 끝에서 살짝 안쪽으로 (늘리면 더 왼쪽) */
+  margin-right: -12px; /* 띠 오른쪽 끝 쪽으로 더 붙임 (음수일수록 더 오른쪽, 0이면 띠 안쪽 여백 그대로) */
   color: var(--color-owner);
   font-size: 1rem;
   font-weight: bold;
@@ -309,7 +309,7 @@
     gap: 8px;
   }
   .modal__owner {
-    margin-right: 8px;
+    margin-right: -6px;
     font-size: 0.8rem;
   }
   .modal__title p {
