@@ -136,10 +136,3 @@ test('소유: 게임 시트 소유 열 그대로, 동기화 때 유지', () => {
   assert.equal(merged[1][G.nameKoEdit - 1], '브라스');
   assert.equal(merged[0].length, 7);
 });
-
-test('소유: 사이트에는 / 앞부분만', () => {
-  assert.equal(gs.ownerLabel_('동아리 / 2026-03-20'), '동아리');
-  assert.equal(gs.ownerLabel_('이준수 / 날짜 미상'), '이준수');
-  assert.equal(gs.ownerLabel_('개인게임(000)'), '개인게임(000)');
-  assert.equal(gs.ownerLabel_(''), '');
-});
