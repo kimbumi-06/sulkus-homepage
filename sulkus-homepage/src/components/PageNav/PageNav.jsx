@@ -1,54 +1,33 @@
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import './PageNav.css';
 
-// 1 ... 4 5 [6] 7 8 ... 42 형태로 표시
-function getPageList(current, total, delta = 2) {
-  const list = [];
-  for (let i = 1; i <= total; i++) {
-    if (i === 1 || i === total || (i >= current - delta && i <= current + delta)) {
-      list.push(i);
-    } else if (list[list.length - 1] !== '...') {
-      list.push('...');
-    }
-  }
-  return list;
-}
+// 페이지 번호는 5개만 보여줌
+const SHOW = 5;
 
-// 휴대폰에선 현재 페이지 양옆 1개씩만 (지구본 버튼과 한 줄에 들어가게)
-const PHONE = '(max-width: 560px)';
-function usePhone() {
-  const [phone, setPhone] = useState(() => window.matchMedia(PHONE).matches);
-  useEffect(() => {
-    const mq = window.matchMedia(PHONE);
-    const onChange = () => setPhone(mq.matches);
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
-  }, []);
-  return phone;
-}
-
+// [처음] [이전] 6 7 [8] 9 10 [다음] [끝]
+// - 번호: 현재 페이지가 가운데 (1·2페이지는 1~5, 끝쪽은 마지막 5개)
+// - 이전/다음: 한 페이지씩 이동
+// - 1페이지면 처음·이전, 마지막 페이지면 다음·끝을 숨김
 function PageNav({ current, totalPages, hrefFor }) {
-  const phone = usePhone();
   if (totalPages <= 1) return null;
+
+  const half = Math.floor(SHOW / 2);
+  const start = Math.max(1, Math.min(current - half, totalPages - SHOW + 1));
+  const end = Math.min(totalPages, start + SHOW - 1);
+  const pages = [];
+  for (let p = start; p <= end; p++) pages.push(p);
 
   return (
     <nav className="page-nav">
+      {current > 1 && <Link to={hrefFor(1)}>처음</Link>}
       {current > 1 && <Link to={hrefFor(current - 1)}>이전</Link>}
-      {getPageList(current, totalPages, phone ? 1 : 2).map((p, idx) =>
-        p === '...' ? (
-          <span key={`dots-${idx}`}>…</span>
-        ) : (
-          <Link
-            key={p}
-            to={hrefFor(p)}
-            className={p === current ? 'active' : ''}
-          >
-            {p}
-          </Link>
-        )
-      )}
+      {pages.map((p) => (
+        <Link key={p} to={hrefFor(p)} className={p === current ? 'active' : ''}>
+          {p}
+        </Link>
+      ))}
       {current < totalPages && <Link to={hrefFor(current + 1)}>다음</Link>}
+      {current < totalPages && <Link to={hrefFor(totalPages)}>끝</Link>}
     </nav>
   );
 }
