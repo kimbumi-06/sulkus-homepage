@@ -1,54 +1,31 @@
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import './PageNav.css';
 
-// 1 ... 4 5 [6] 7 8 ... 42 형태로 표시
-function getPageList(current, total, delta = 2) {
-  const list = [];
-  for (let i = 1; i <= total; i++) {
-    if (i === 1 || i === total || (i >= current - delta && i <= current + delta)) {
-      list.push(i);
-    } else if (list[list.length - 1] !== '...') {
-      list.push('...');
-    }
-  }
-  return list;
-}
+// 페이지 번호를 5개씩 묶어서 보여줌: 1~5, 6~10, ...
+const BLOCK = 5;
 
-// 휴대폰에선 현재 페이지 양옆 1개씩만 (지구본 버튼과 한 줄에 들어가게)
-const PHONE = '(max-width: 560px)';
-function usePhone() {
-  const [phone, setPhone] = useState(() => window.matchMedia(PHONE).matches);
-  useEffect(() => {
-    const mq = window.matchMedia(PHONE);
-    const onChange = () => setPhone(mq.matches);
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
-  }, []);
-  return phone;
-}
-
+// [처음] [이전] 1 2 3 4 5 [다음] [끝]
+// - 처음/끝: 1페이지면 '처음', 마지막 페이지면 '끝'을 숨김
+// - 이전/다음: 앞/뒤 묶음으로 이동 (6~10에서 '이전' → 5, 1~5에서 '다음' → 6)
 function PageNav({ current, totalPages, hrefFor }) {
-  const phone = usePhone();
   if (totalPages <= 1) return null;
+
+  const blockStart = Math.floor((current - 1) / BLOCK) * BLOCK + 1;
+  const blockEnd = Math.min(blockStart + BLOCK - 1, totalPages);
+  const pages = [];
+  for (let p = blockStart; p <= blockEnd; p++) pages.push(p);
 
   return (
     <nav className="page-nav">
-      {current > 1 && <Link to={hrefFor(current - 1)}>이전</Link>}
-      {getPageList(current, totalPages, phone ? 1 : 2).map((p, idx) =>
-        p === '...' ? (
-          <span key={`dots-${idx}`}>…</span>
-        ) : (
-          <Link
-            key={p}
-            to={hrefFor(p)}
-            className={p === current ? 'active' : ''}
-          >
-            {p}
-          </Link>
-        )
-      )}
-      {current < totalPages && <Link to={hrefFor(current + 1)}>다음</Link>}
+      {current > 1 && <Link to={hrefFor(1)}>처음</Link>}
+      {blockStart > 1 && <Link to={hrefFor(blockStart - 1)}>이전</Link>}
+      {pages.map((p) => (
+        <Link key={p} to={hrefFor(p)} className={p === current ? 'active' : ''}>
+          {p}
+        </Link>
+      ))}
+      {blockEnd < totalPages && <Link to={hrefFor(blockEnd + 1)}>다음</Link>}
+      {current < totalPages && <Link to={hrefFor(totalPages)}>끝</Link>}
     </nav>
   );
 }
