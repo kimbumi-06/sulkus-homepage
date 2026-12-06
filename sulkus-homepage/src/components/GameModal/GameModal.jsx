@@ -59,7 +59,7 @@ function GameModal({ game, onClose }) {
     .filter(Boolean);
 
   return createPortal(
-    <div className="modal__overlay" onClick={onClose}>
+    <div className="modal__overlay" onClick={onClose} data-nosnippet="">
       <article
         className="modal"
         role="dialog"
