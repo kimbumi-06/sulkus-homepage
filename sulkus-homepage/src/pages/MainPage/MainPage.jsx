@@ -63,7 +63,8 @@ function MainPage() {
             <p className="mainpage__empty">조건에 맞는 게임이 없어요.</p>
           )}
 
-          <main className="mainpage__list">
+          {/* data-nosnippet: 구글 검색 결과 설명에 게임 소개글이 뽑혀 나가지 않게 */}
+          <main className="mainpage__list" data-nosnippet="">
             {pageGames.map((game) => (
               <GameCard key={game.id} game={game} onOpen={openModal} />
             ))}
