@@ -12,6 +12,7 @@ import { cleanGames } from '../utils/gameQuery';
  *
  * koPending: 아직 한글 설명이 없는 데이터로 그리는 중이고 최신 데이터를 기다리는 중
  *            → 이때 KOR 화면은 영어 설명을 잠깐 보여줬다 바뀌지 않게 비워 둠
+ * fresh: 최신 데이터 받아오기가 끝남 (성공·실패 상관없이) → 이때부터 "없는 게임" 판단
  */
 export function useGameData() {
   const [state, setState] = useState(() => {
@@ -19,6 +20,7 @@ export function useGameData() {
     return {
       data: cached || bundledData,
       koPending: !cached && Boolean(PUBLISHED_URL),
+      fresh: !PUBLISHED_URL,
     };
   });
 
@@ -28,19 +30,19 @@ export function useGameData() {
       .then((pub) => {
         if (pub) {
           saveCachedPublished(pub);
-          setState({ data: pub, koPending: false });
+          setState({ data: pub, koPending: false, fresh: true });
         } else {
-          setState((s) => ({ ...s, koPending: false }));
+          setState((s) => ({ ...s, koPending: false, fresh: true }));
         }
       })
       .catch(() => {
         // 실패하면 지금 데이터 그대로 (한글 설명 없으면 영어로)
-        if (!controller.signal.aborted) setState((s) => ({ ...s, koPending: false }));
+        if (!controller.signal.aborted) setState((s) => ({ ...s, koPending: false, fresh: true }));
       });
     return () => controller.abort();
   }, []);
 
-  const { data, koPending } = state;
+  const { data, koPending, fresh } = state;
   const games = useMemo(() => cleanGames(data.games), [data]);
 
   // 한글 이름 → 설명 (운영진 사전 / AI 번역에서 온 것)
@@ -55,5 +57,5 @@ export function useGameData() {
     return byKo;
   }, [data]);
 
-  return { games, termDescs, koPending };
+  return { games, termDescs, koPending, fresh };
 }
