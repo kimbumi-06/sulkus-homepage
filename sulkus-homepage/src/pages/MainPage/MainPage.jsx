@@ -16,7 +16,7 @@ import { collectMechanics } from '../../utils/gameQuery';
 import * as images from '../../assets/images/index';
 
 const PAGE_SIZE = 12;
-const SITE_TITLE = '뇌의주름: 고려대학교 중앙 보드게임 동아리';
+const SITE_TITLE = '뇌의주름';
 
 function MainPage() {
   // 저장소 데이터로 바로 그리고, 운영진 페이지에서 반영한 최신 데이터가 오면 교체
