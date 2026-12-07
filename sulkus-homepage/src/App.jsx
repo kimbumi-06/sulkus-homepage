@@ -12,6 +12,8 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<MainPage />} />
+        {/* 게임 창: 목록 위에 모달로 뜨고 주소만 /game/BGG아이디 */}
+        <Route path="/game/:gameId" element={<MainPage />} />
         <Route
           path={ADMIN_PATH}
           element={

@@ -22,11 +22,11 @@ export function useGameQuery(allGames, pageSize) {
   const start = (current - 1) * pageSize;
   const pageGames = isValidPage ? filtered.slice(start, start + pageSize) : [];
 
-  // 다른 쿼리는 유지한 채 page만 바꾼 주소
+  // 다른 쿼리는 유지한 채 page만 바꾼 주소 (게임 창 주소 /game/... 에서도 목록으로 가게 '/' 기준)
   const pageHref = (page) => {
     const next = new URLSearchParams(searchParams);
     next.set('page', String(page));
-    return `?${next.toString()}`;
+    return `/?${next.toString()}`;
   };
 
   // 검색/정렬/필터 값 변경. 값이 비면 주소에서 지우고, page는 1로 초기화

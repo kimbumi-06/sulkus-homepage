@@ -1,6 +1,6 @@
 import './MainPage.css';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Link, Navigate } from 'react-router-dom';
+import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
 import GameCard from '../../components/GameCard/GameCard';
 import PageNav from '../../components/PageNav/PageNav';
 import GameModal from '../../components/GameModal/GameModal';
@@ -21,14 +21,35 @@ function MainPage() {
   const mechanics = useMemo(() => collectMechanics(games), [games]);
   const { params, setParams, pageGames, totalCount, totalPages, current, isValidPage, pageHref } =
     useGameQuery(games, PAGE_SIZE);
-  // 게임 객체 대신 id를 기억 → 모달을 연 뒤 최신 데이터(소유·한글 설명 등)가 도착해도 모달이 바로 새 데이터로 바뀜
-  const [selectedId, setSelectedId] = useState(null);
+  // 열린 게임 = 주소의 /game/BGG아이디 (목록 검색·페이지 조건은 ?뒤에 그대로 유지)
+  // 게임 객체 대신 id로 찾음 → 모달을 연 뒤 최신 데이터(소유·한글 설명 등)가 도착해도 바로 새 데이터로 바뀜
+  const { gameId } = useParams();
+  const navigate = useNavigate();
+  const location = useLocation();
   const selected = useMemo(
-    () => (selectedId == null ? null : games.find((g) => g.id === selectedId) || null),
-    [games, selectedId]
+    () => (gameId == null ? null : games.find((g) => String(g.id) === gameId) || null),
+    [games, gameId]
   );
-  const openModal = useCallback((game) => setSelectedId(game.id), []);
-  const closeModal = useCallback(() => setSelectedId(null), []);
+  const openModal = useCallback(
+    (game) => navigate(`/game/${game.id}${location.search}`, { state: { fromList: true } }),
+    [navigate, location.search]
+  );
+  // 목록에서 열었으면 뒤로가기와 똑같이 닫고, 링크로 바로 들어왔으면 목록 주소로 바꿈
+  const fromList = Boolean(location.state?.fromList);
+  const closeModal = useCallback(() => {
+    if (fromList) navigate(-1);
+    else navigate(`/${location.search}`, { replace: true });
+  }, [fromList, navigate, location.search]);
+
+  // 게임 창 주소는 구글 검색에 올리지 않음 (검색엔 메인 주소만)
+  useEffect(() => {
+    if (!gameId) return undefined;
+    const meta = document.createElement('meta');
+    meta.name = 'robots';
+    meta.content = 'noindex';
+    document.head.appendChild(meta);
+    return () => meta.remove();
+  }, [gameId]);
   const [lang, setLangState] = useState(loadLang);
   const langValue = useMemo(
     () => ({ lang, koPending, setLang: (l) => { setLangState(l); saveLang(l); } }),

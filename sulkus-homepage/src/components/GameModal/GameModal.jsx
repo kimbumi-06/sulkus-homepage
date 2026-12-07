@@ -1,9 +1,9 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import './GameModal.css';
 import * as images from '../../assets/images';
 import { formatRange } from '../../utils/format';
-import { X, ExternalLink } from 'lucide-react';
+import { X, ExternalLink, Link2, Check } from 'lucide-react';
 import mechanicInfo from '../../data/mechanicInfo';
 import { useTermDesc } from '../../data/termDescs';
 import Marquee from '../Marquee/Marquee';
@@ -21,6 +21,39 @@ function TermChip({ type, name, label, className = '' }) {
       {label || name}
       {desc && <span className="modal__mech-desc">{desc}</span>}
     </span>
+  );
+}
+
+// 게임 창 공유용 짧은 주소 복사 (예: https://sulkus.com/game/224517)
+function CopyLinkButton({ id }) {
+  const [copied, setCopied] = useState(false);
+  useEffect(() => {
+    if (!copied) return undefined;
+    const t = setTimeout(() => setCopied(false), 1500);
+    return () => clearTimeout(t);
+  }, [copied]);
+
+  const copy = async () => {
+    const url = `https://sulkus.com/game/${id}`;
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      // 클립보드 권한이 없는 브라우저용
+      const ta = document.createElement('textarea');
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    setCopied(true);
+  };
+
+  return (
+    <button type="button" className="modal__bgg modal__copy" onClick={copy}>
+      {copied ? '복사됨' : '게임 링크 복사'}
+      {copied ? <Check size={13} strokeWidth={1.75} /> : <Link2 size={13} strokeWidth={1.75} />}
+    </button>
   );
 }
 
@@ -140,14 +173,17 @@ function GameModal({ game, onClose }) {
               </section>
             )}
 
-            <a
-              className="modal__bgg"
-              href={`https://boardgamegeek.com/boardgame/${id}`}
-              target="_blank"
-              rel="noreferrer"
-            >
-              BGG에서 보기 <ExternalLink size={13} strokeWidth={1.75} />
-            </a>
+            <div className="modal__links">
+              <a
+                className="modal__bgg"
+                href={`https://boardgamegeek.com/boardgame/${id}`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                BGG에서 보기 <ExternalLink size={13} strokeWidth={1.75} />
+              </a>
+              <CopyLinkButton id={id} />
+            </div>
           </div>
         </div>
 
