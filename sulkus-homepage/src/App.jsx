@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { Analytics } from '@vercel/analytics/react';
 import MainPage from './pages/MainPage/MainPage';
 
 // 운영진 페이지는 따로 불러옴 (일반 방문자는 Firebase 코드를 내려받지 않음)
@@ -21,6 +22,8 @@ function App() {
         />
         <Route path="*" element={<Navigate to="/?page=1" replace />} />
       </Routes>
+      {/* Vercel 방문자 통계 */}
+      <Analytics />
     </BrowserRouter>
   );
 }
