@@ -75,7 +75,8 @@ function MainPage() {
   return (
     <LangContext.Provider value={langValue}>
       <TermDescContext.Provider value={termDescs}>
-        <div className="mainpage">
+        {/* data-nosnippet: 화면 글자(필터·게임 소개 등)는 구글 검색 결과 설명에 안 쓰이게 → index.html의 동아리 소개글만 쓰임 */}
+        <div className="mainpage" data-nosnippet="">
           <Toolbar
             brand={
               <Link className="mainpage__brand" to="/?page=1">
@@ -92,8 +93,7 @@ function MainPage() {
             <p className="mainpage__empty">조건에 맞는 게임이 없어요.</p>
           )}
 
-          {/* data-nosnippet: 구글 검색 결과 설명에 게임 소개글이 뽑혀 나가지 않게 */}
-          <main className="mainpage__list" data-nosnippet="">
+          <main className="mainpage__list">
             {pageGames.map((game) => (
               <GameCard key={game.id} game={game} onOpen={openModal} />
             ))}
