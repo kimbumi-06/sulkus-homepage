@@ -1,0 +1,52 @@
+.gone__overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 16px;
+  background-color: var(--color-overlay);
+  animation: gone-fade 0.2s ease-out;
+}
+
+.gone {
+  width: min(360px, 100%);
+  padding: 24px 22px 18px;
+  border-radius: 20px;
+  background-color: var(--color-card);
+  color: var(--color-text);
+  text-align: center;
+  cursor: default;
+  animation: gone-pop 0.2s ease-out;
+}
+
+.gone p {
+  margin: 0 0 18px;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+
+.gone__ok {
+  min-width: 96px;
+  padding: 8px 18px;
+  border: none;
+  border-radius: 999px;
+  background-color: var(--color-primary);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.gone__ok:hover {
+  background-color: var(--color-accent);
+}
+
+@keyframes gone-fade {
+  from { opacity: 0; }
+}
+@keyframes gone-pop {
+  from { opacity: 0; transform: scale(0.96); }
+}

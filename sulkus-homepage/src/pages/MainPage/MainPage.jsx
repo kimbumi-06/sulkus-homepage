@@ -4,6 +4,7 @@ import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-route
 import GameCard from '../../components/GameCard/GameCard';
 import PageNav from '../../components/PageNav/PageNav';
 import GameModal from '../../components/GameModal/GameModal';
+import GoneNotice from '../../components/GoneNotice/GoneNotice';
 import Toolbar from '../../components/Toolbar/Toolbar';
 import { useGameQuery } from '../../hooks/useGameQuery';
 import { useGameData } from '../../hooks/useGameData';
@@ -17,7 +18,7 @@ const PAGE_SIZE = 12;
 
 function MainPage() {
   // 저장소 데이터로 바로 그리고, 운영진 페이지에서 반영한 최신 데이터가 오면 교체
-  const { games, termDescs, koPending } = useGameData();
+  const { games, termDescs, koPending, fresh } = useGameData();
   const mechanics = useMemo(() => collectMechanics(games), [games]);
   const { params, setParams, pageGames, totalCount, totalPages, current, isValidPage, pageHref } =
     useGameQuery(games, PAGE_SIZE);
@@ -40,6 +41,13 @@ function MainPage() {
     if (fromList) navigate(-1);
     else navigate(`/${location.search}`, { replace: true });
   }, [fromList, navigate, location.search]);
+
+  // 링크의 게임이 최신 목록에 없음 = 컬렉션에서 빠진 게임 → 안내 띄우고 목록으로
+  const gone = gameId != null && fresh && !selected;
+  const backToList = useCallback(
+    () => navigate(`/${location.search}`, { replace: true }),
+    [navigate, location.search]
+  );
 
   // 게임 창 주소는 구글 검색에 올리지 않음 (검색엔 메인 주소만)
   useEffect(() => {
@@ -98,6 +106,7 @@ function MainPage() {
           </footer>
 
           <GameModal game={selected} onClose={closeModal} />
+          <GoneNotice open={gone} onClose={backToList} />
         </div>
       </TermDescContext.Provider>
     </LangContext.Provider>
