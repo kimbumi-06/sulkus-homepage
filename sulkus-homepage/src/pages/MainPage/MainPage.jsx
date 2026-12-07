@@ -15,6 +15,7 @@ import { collectMechanics } from '../../utils/gameQuery';
 import * as images from '../../assets/images/index';
 
 const PAGE_SIZE = 12;
+const SITE_TITLE = '뇌의주름: 고려대학교 중앙 보드게임 동아리';
 
 function MainPage() {
   // 저장소 데이터로 바로 그리고, 운영진 페이지에서 반영한 최신 데이터가 오면 교체
@@ -48,6 +49,13 @@ function MainPage() {
     () => navigate(`/${location.search}`, { replace: true }),
     [navigate, location.search]
   );
+
+  // 브라우저 탭 제목: 게임 창이 열려 있으면 그 게임 이름, 닫으면 원래 제목
+  // (게임 링크로 들어오면 서버가 미리보기용으로 게임 이름을 제목에 넣어 보내므로 닫을 때 되돌려야 함)
+  const gameTitle = selected ? selected.name_ko || selected.name_en : '';
+  useEffect(() => {
+    document.title = gameTitle ? `${gameTitle} | 뇌의주름` : SITE_TITLE;
+  }, [gameTitle]);
 
   // 게임 창 주소는 구글 검색에 올리지 않음 (검색엔 메인 주소만)
   useEffect(() => {
