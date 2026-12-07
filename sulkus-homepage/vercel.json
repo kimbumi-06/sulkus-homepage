@@ -1,3 +1,6 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/game/:id", "destination": "/api/game?id=:id" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
 }
