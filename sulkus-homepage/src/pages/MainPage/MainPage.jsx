@@ -11,6 +11,7 @@ import { useGameData } from '../../hooks/useGameData';
 import { TermDescContext } from '../../data/termDescs';
 import { LangContext, loadLang, saveLang } from '../../data/lang';
 import LangToggle from '../../components/LangToggle/LangToggle';
+import ClubInfo from '../../components/ClubInfo/ClubInfo';
 import { collectMechanics } from '../../utils/gameQuery';
 import * as images from '../../assets/images/index';
 
@@ -112,6 +113,9 @@ function MainPage() {
             <PageNav current={current} totalPages={totalPages} hrefFor={pageHref} />
             <LangToggle />
           </footer>
+
+          {/* 동아리 정보 (인스타 · 카톡 문의 · 동아리방) */}
+          <ClubInfo />
 
           <GameModal game={selected} onClose={closeModal} />
           <GoneNotice open={gone} onClose={backToList} />
