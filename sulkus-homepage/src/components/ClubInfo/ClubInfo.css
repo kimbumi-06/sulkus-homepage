@@ -2,12 +2,13 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
   width: min(480px, calc(100% - 48px));
   margin: 0 auto;
-  padding: 28px 0 44px;
+  padding: 24px 0 44px;
   border-top: 1px solid var(--color-primary-line-soft);
   color: var(--color-card);
+  font-size: 0.88rem;
   text-align: center;
 }
 
@@ -16,71 +17,46 @@
 }
 
 .club__name {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: baseline;
-  gap: 4px 10px;
-}
-.club__name strong {
-  color: var(--color-primary);
-  font-size: 1.15rem;
-}
-.club__name span {
-  font-size: 0.9rem;
-  opacity: 0.85;
+  word-break: keep-all;
 }
 
+/* 인스타 · 카톡: 버튼 말고 노란 글씨 링크 */
 .club__links {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px;
+  align-items: center;
+  gap: 4px 18px;
 }
 
 .club__link {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  height: 34px;
-  padding: 0 14px;
-  border: 1px solid var(--color-primary-line);
-  border-radius: 999px;
+  gap: 5px;
   color: var(--color-primary);
-  font-size: 0.88rem;
   text-decoration: none;
-  transition: background-color 0.2s;
 }
 .club__link:hover {
-  background-color: var(--color-primary-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .club__room {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 0.82rem;
-  opacity: 0.75;
+  font-size: 0.8rem;
+  opacity: 0.7;
 }
 
 @media (max-width: 560px) {
   .club {
-    gap: 12px;
+    gap: 8px;
     width: calc(100% - 32px);
-    padding: 22px 0 calc(28px + env(safe-area-inset-bottom));
-  }
-  .club__name strong {
-    font-size: 1.05rem;
-  }
-  .club__name span {
-    font-size: 0.82rem;
-  }
-  .club__link {
-    height: 32px;
-    padding: 0 12px;
+    padding: 20px 0 calc(28px + env(safe-area-inset-bottom));
     font-size: 0.82rem;
   }
   .club__room {
-    font-size: 0.76rem;
+    font-size: 0.75rem;
   }
 }

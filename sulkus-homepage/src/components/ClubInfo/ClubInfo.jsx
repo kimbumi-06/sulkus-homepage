@@ -9,21 +9,20 @@ function ClubInfo() {
   return (
     <section className="club" aria-label="동아리 정보">
       <p className="club__name">
-        <strong>뇌의주름</strong>
-        <span>고려대학교 중앙 보드게임 동아리</span>
+        고려대학교 중앙 보드게임 동아리 <strong>뇌의주름</strong>
       </p>
       <div className="club__links">
         <a className="club__link" href={INSTAGRAM} target="_blank" rel="noreferrer">
-          <Instagram size={16} strokeWidth={1.75} />
+          <Instagram size={14} strokeWidth={1.5} />
           @ku_sulkus
         </a>
         <a className="club__link" href={KAKAO} target="_blank" rel="noreferrer">
-          <MessageCircle size={16} strokeWidth={1.75} />
+          <MessageCircle size={14} strokeWidth={1.5} />
           카카오톡 문의
         </a>
       </div>
       <p className="club__room">
-        <MapPin size={14} strokeWidth={1.75} />
+        <MapPin size={13} strokeWidth={1.5} />
         고려대학교 한투스퀘어(학생회관) 529호
       </p>
     </section>
