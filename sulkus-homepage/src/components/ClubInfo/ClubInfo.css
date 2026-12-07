@@ -18,6 +18,7 @@
 
 .club__name {
   word-break: keep-all;
+  opacity: 0.7; /* 동아리방 위치와 같은 흐리기 */
 }
 
 /* 동아리방 · 인스타 · 카톡: 한 줄, 좁으면 줄바꿈 */
